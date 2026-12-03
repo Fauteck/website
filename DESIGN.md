@@ -24,7 +24,7 @@ colors:
   # OS layer — text
   os-text-primary:     "#1a1f2c"
   os-text-secondary:   "#4a5568"
-  os-text-muted:       "#718096"
+  os-text-muted:       "#5c6778"   # 4.7:1 auf #e8e9ec; #718096 kam auf 3.3:1
   os-text-titlebar:    "#d4ede2"
 
   # OS layer — terminal / semantic

@@ -42,7 +42,9 @@
   /* Text */
   --text-primary:   #1a1f2c;
   --text-secondary: #4a5568;
-  --text-muted:     #718096;
+  /* #5c6778 erreicht 4,7:1 auf der dunkelsten hellen Fensterflaeche (#e8e9ec)
+     und 5,4:1 auf --win-body; das fruehere #718096 kam dort auf 3,3 bzw. 3,8:1. */
+  --text-muted:     #5c6778;
 
   /* Terminal */
   --term-bg:    #0d1117;
