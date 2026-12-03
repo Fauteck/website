@@ -368,8 +368,8 @@ function createWindowEl(id, cfg) {
   el.dataset.windowId = id;
 
   // mini icon SVG for title bar
-  const colorMap = { blue: '#2563eb', amber: '#d97706', green: '#059669', purple: '#7c3aed', teal: '#0d9488', orange: '#ea580c', indigo: '#4f46e5', pink: '#db2777', cyan: '#0891b2', red: '#dc2626' };
-  const iconColor = colorMap[cfg.color] || '#52b788';
+  const colorMap = { blue: '#2563eb', amber: '#d97706', green: '#059669', purple: '#7c3aed', teal: '#0d9488', orange: '#ea580c', indigo: '#4f46e5', pink: '#db2777', cyan: '#0891b2', red: '#dc2626', yellow: '#a16207' };
+  const iconColor = colorMap[cfg.color] || '#2d6a4f';
 
   el.innerHTML = `
     <div class="win-titlebar" data-window-id="${id}">
@@ -462,13 +462,13 @@ function setupDrag(windowEl, titlebarEl, id) {
 function updateTaskbar() {
   const container = document.getElementById('tb-windows');
   container.innerHTML = '';
-  const colorMap = { blue: '#2563eb', amber: '#d97706', green: '#059669', purple: '#7c3aed', teal: '#0d9488', orange: '#ea580c', indigo: '#4f46e5', pink: '#db2777', cyan: '#0891b2', red: '#dc2626' };
+  const colorMap = { blue: '#2563eb', amber: '#d97706', green: '#059669', purple: '#7c3aed', teal: '#0d9488', orange: '#ea580c', indigo: '#4f46e5', pink: '#db2777', cyan: '#0891b2', red: '#dc2626', yellow: '#a16207' };
 
   openWindows.forEach((w, id) => {
     const cfg = WIN_CONFIGS[id];
     const btn = document.createElement('button');
     btn.className = 'tb-win-btn' + (id === activeWindowId ? ' active' : '') + (w.state === 'minimized' ? ' minimized-btn' : '');
-    const iconColor = colorMap[cfg.color] || '#52b788';
+    const iconColor = colorMap[cfg.color] || '#2d6a4f';
     btn.innerHTML = `
       <div class="tb-win-icon" style="background:${iconColor}">
         <svg viewBox="0 0 28 28" fill="none" style="width:14px;height:14px">
@@ -779,7 +779,7 @@ function buildCareerMobile(body) {
 
 // Drive letters for career entries
 const CAREER_DRIVES = ['C:', 'D:', 'E:', 'F:', 'G:'];
-const CAREER_DRIVE_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'];
+const CAREER_DRIVE_COLORS = ['#3b82f6', '#059669', '#d97706', '#8b5cf6', '#ec4899'];
 const CAREER_DRIVE_FILLS  = [85, 60, 40, 30, 20]; // fake usage %
 
 function buildCareer(body) {
@@ -1662,7 +1662,7 @@ function buildBambuMobile(body) {
         <div class="bambu-mob-card">
           <div class="bambu-mob-job-row">
             <div class="bambu-mob-job-thumb">
-              <div style="width:44px;height:44px;background:#1a1a1a;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#666">11</div>
+              <div style="width:44px;height:44px;background:#1a1a1a;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#8b949e">11</div>
             </div>
             <div class="bambu-mob-job-info">
               <div class="bambu-mob-job-title">Gridfinity Box Lite – Filamentfreundliche Behälter</div>
@@ -2046,27 +2046,27 @@ function buildHA(body) {
                 <div class="ha2-card-label">Fahrzeit ins Büro</div>
                 <div class="ha2-card-val-row">
                   <svg viewBox="0 0 20 20" fill="none" width="22" height="22"><path d="M2 9h16l-2-5H4L2 9z" stroke="#1976d2" stroke-width="1.4" fill="rgba(25,118,210,0.1)"/><rect x="2" y="9" width="16" height="6" rx="1" stroke="#1976d2" stroke-width="1.4"/></svg>
-                  <span class="ha2-card-value">17 <span style="font-size:13px;font-weight:400;color:#777">min</span></span>
+                  <span class="ha2-card-value">17 <span style="font-size:13px;font-weight:400;color:var(--text-muted)">min</span></span>
                 </div>
               </div>
 
               <!-- Thermostat -->
               <div class="ha2-card ha2-thermo-card" style="grid-row:span 2">
                 <div class="ha2-thermo-arc-wrap">
-                  ${arcSvg(24, 15, 30, 52, 130, '#f97316', 10)}
+                  ${arcSvg(24, 15, 30, 52, 130, '#ea580c', 10)}
                   <div class="ha2-thermo-overlay">
                     <span class="ha2-thermo-temp" id="ha-thermo-display">24°C</span>
                     <span class="ha2-thermo-current">5,0</span>
                     <span class="ha2-thermo-mode">Leerlauf · Zuhause</span>
                   </div>
                 </div>
-                ${makeSlider('thermostat', 24, 15, 30, '°C', '#f97316')}
+                ${makeSlider('thermostat', 24, 15, 30, '°C', '#ea580c')}
                 <div class="ha2-thermo-icons">
                   <button class="ha2-thermo-icon-btn" title="Zeitplan">
                     <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><rect x="3" y="4" width="14" height="13" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M3 8h14M7 4V2M13 4V2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
                   </button>
                   <button class="ha2-thermo-icon-btn ha2-thermo-icon-active" title="Heizen">
-                    <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M10 2c0 4-4 6-4 10a4 4 0 008 0c0-4-4-6-4-10z" stroke="#f97316" stroke-width="1.4" fill="rgba(249,115,22,0.15)"/></svg>
+                    <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M10 2c0 4-4 6-4 10a4 4 0 008 0c0-4-4-6-4-10z" stroke="#c2410c" stroke-width="1.4" fill="rgba(249,115,22,0.15)"/></svg>
                   </button>
                   <button class="ha2-thermo-icon-btn" title="Aus">
                     <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 6v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
@@ -2164,7 +2164,7 @@ function buildHA(body) {
               <div class="ha2-card">
                 <div class="ha2-card-label">🧹 Staubsauger</div>
                 <div class="ha2-ctrl-row"><span>Roborock S8</span>${makeToggle('vacuum', false)}</div>
-                <div class="ha2-ctrl-row"><span>Saugstärke</span>${makeSlider('vacuum-pwr', 50, 0, 100, '%', '#10b981')}</div>
+                <div class="ha2-ctrl-row"><span>Saugstärke</span>${makeSlider('vacuum-pwr', 50, 0, 100, '%', '#059669')}</div>
                 <div class="ha2-ctrl-row"><span>Status</span><span class="ha2-sensor-val">Dock · 98%</span></div>
               </div>
 
@@ -2264,7 +2264,7 @@ function buildHA(body) {
 
         <div class="ha2-mob-thermo">
           <div class="ha2-mob-thermo-arc">
-            ${arcSvg(22, 15, 30, 56, 144, '#f97316', 10)}
+            ${arcSvg(22, 15, 30, 56, 144, '#ea580c', 10)}
             <div class="ha2-mob-thermo-text">
               <span class="ha2-mob-thermo-big">22<sup class="ha2-mob-thermo-unit">°C</sup></span>
               <span class="ha2-mob-thermo-cur">21,4</span>
@@ -2434,7 +2434,7 @@ function buildOutlook(body) {
     { from: 'Jira Automation', subject: '[KOMM-4821] Status geändert: Done', time: 'Gestern', date: '18. Mrz 2026, 16:30', unread: false,
       preview: 'Das Ticket "Media Hub: Bild-Upload optimieren" wurde auf Done gesetzt.',
       to: 'Niklas Fauteck &lt;me@fauteck.eu&gt;', cc: null,
-      body: '<p>Das Ticket <b>KOMM-4821</b> &quot;Media Hub: Bild-Upload optimieren&quot; wurde von Sarah K. auf <span style="color:#10b981;font-weight:600">Done</span> gesetzt.</p><p>Änderungen:<br>- Bildkomprimierung auf WebP umgestellt<br>- Upload-Limit auf 25 MB erhöht<br>- Fortschrittsanzeige implementiert</p>' },
+      body: '<p>Das Ticket <b>KOMM-4821</b> &quot;Media Hub: Bild-Upload optimieren&quot; wurde von Sarah K. auf <span style="color:#047857;font-weight:600">Done</span> gesetzt.</p><p>Änderungen:<br>- Bildkomprimierung auf WebP umgestellt<br>- Upload-Limit auf 25 MB erhöht<br>- Fortschrittsanzeige implementiert</p>' },
     { from: 'Confluence', subject: 'Seite aktualisiert: Systemarchitektur', time: 'Gestern', date: '18. Mrz 2026, 14:15', unread: false,
       preview: 'Thomas B. hat die Seite "Systemarchitektur 2026" bearbeitet.',
       to: 'Niklas Fauteck &lt;me@fauteck.eu&gt;', cc: null,
@@ -2442,7 +2442,7 @@ function buildOutlook(body) {
     { from: 'GitHub', subject: '[docker-configs] PR #47 merged', time: 'Di.', date: '17. Mrz 2026, 11:22', unread: false,
       preview: 'Pull Request #47 "Update Home Assistant to 2026.3" wurde gemergt.',
       to: 'Niklas Fauteck &lt;me@fauteck.eu&gt;', cc: null,
-      body: '<p>Pull Request <b>#47</b> &quot;Update Home Assistant to 2026.3&quot; wurde erfolgreich in <code>main</code> gemergt.</p><p>Änderungen:<br>- Home Assistant Core auf 2026.3.1<br>- HACS auf v2.1.0<br>- Neue Zigbee2MQTT-Konfiguration</p><p>CI/CD Pipeline: <span style="color:#10b981">&#10003; Alle Checks bestanden</span></p>' },
+      body: '<p>Pull Request <b>#47</b> &quot;Update Home Assistant to 2026.3&quot; wurde erfolgreich in <code>main</code> gemergt.</p><p>Änderungen:<br>- Home Assistant Core auf 2026.3.1<br>- HACS auf v2.1.0<br>- Neue Zigbee2MQTT-Konfiguration</p><p>CI/CD Pipeline: <span style="color:#047857">&#10003; Alle Checks bestanden</span></p>' },
     { from: 'Bambu Lab', subject: 'Druckauftrag abgeschlossen', time: 'Mo.', date: '16. Mrz 2026, 19:45', unread: false,
       preview: 'Ihr Druckauftrag "Katheterspiegelhalter_v3" wurde erfolgreich abgeschlossen (7h 23min).',
       to: 'Niklas Fauteck &lt;me@fauteck.eu&gt;', cc: null,
@@ -2524,14 +2524,14 @@ function buildOutlookDesktop(body, mails) {
               <span class="ol-desk-contact-icon" style="color:#0a66c2">in</span> LinkedIn
             </a>
             <a class="ol-desk-contact-link" href="mailto:me@fauteck.eu">
-              <span class="ol-desk-contact-icon" style="color:#52b788">✉</span> E-Mail
+              <span class="ol-desk-contact-icon" style="color:var(--accent-dark)">✉</span> E-Mail
             </a>
           </div>
         </div>
         <div class="ol-desk-maillist">
           <div class="ol-desk-maillist-header">
             <span>Posteingang</span>
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" style="opacity:0.4;cursor:pointer"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" style="opacity:0.6;cursor:pointer"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </div>
           <div class="ol-desk-maillist-items">
             ${mails.map((m, i) => `
@@ -2804,24 +2804,24 @@ function buildTeams(body) {
   const isMobile = window.innerWidth < 768;
 
   const chats = [
-    { name: 'PR-Team RTL', initials: 'PR', color: '#6366f1', time: '10:42', preview: 'Sarah: Sprint Review Slides sind fertig 📊', unread: 2 },
-    { name: 'Max Müller', initials: 'MM', color: '#3b82f6', time: '10:35', preview: 'Media Hub Deployment läuft sauber 👍', unread: 0 },
-    { name: 'Digital Transformation', initials: 'DT', color: '#8b5cf6', time: '09:55', preview: 'Niklas: Guter Punkt, lass uns das…', unread: 0 },
-    { name: 'KI-Workflows', initials: 'KI', color: '#10b981', time: 'gestern', preview: 'Anna: Das n8n-Template ist live', unread: 0 },
-    { name: 'Laura Bergmann', initials: 'LB', color: '#f59e0b', time: 'gestern', preview: 'Klasse Arbeit beim Rollout! 🎉', unread: 0 },
-    { name: 'IT-Support', initials: 'IT', color: '#ef4444', time: 'gestern', preview: 'Wartungsfenster heute Nacht 22-02 Uhr', unread: 0 },
+    { name: 'PR-Team RTL', initials: 'PR', color: '#4f46e5', time: '10:42', preview: 'Sarah: Sprint Review Slides sind fertig 📊', unread: 2 },
+    { name: 'Max Müller', initials: 'MM', color: '#2563eb', time: '10:35', preview: 'Media Hub Deployment läuft sauber 👍', unread: 0 },
+    { name: 'Digital Transformation', initials: 'DT', color: '#7c3aed', time: '09:55', preview: 'Niklas: Guter Punkt, lass uns das…', unread: 0 },
+    { name: 'KI-Workflows', initials: 'KI', color: '#047857', time: 'gestern', preview: 'Anna: Das n8n-Template ist live', unread: 0 },
+    { name: 'Laura Bergmann', initials: 'LB', color: '#b45309', time: 'gestern', preview: 'Klasse Arbeit beim Rollout! 🎉', unread: 0 },
+    { name: 'IT-Support', initials: 'IT', color: '#dc2626', time: 'gestern', preview: 'Wartungsfenster heute Nacht 22-02 Uhr', unread: 0 },
     { name: 'Announcements', initials: '📢', color: '#64748b', time: 'Mo', preview: 'HR: Neuer Onboarding-Prozess ab April', unread: 0 },
   ];
 
   const messages = [
-    { sender: 'Max Müller', initials: 'MM', color: '#3b82f6', time: '10:32', text: 'Hat jemand schon das neue Media Hub Deployment getestet? Bei mir lief der Health-Check gerade durch.', self: false },
-    { sender: 'Sarah Koch', initials: 'SK', color: '#ec4899', time: '10:33', text: 'Ja, lief bei mir auch durch. Portainer zeigt alles grün an 👍', self: false },
-    { sender: 'Niklas Fauteck', initials: 'NF', color: '#f97316', time: '10:35', text: 'Super! Ich check noch den Health-Endpoint und gebe dann grünes Licht für Production.', self: true },
-    { sender: 'Max Müller', initials: 'MM', color: '#3b82f6', time: '10:37', text: 'Top, danke! Die Docker-Logs sehen auch sauber aus. Keine Fehler im neuen Container.', self: false },
-    { sender: 'Niklas Fauteck', initials: 'NF', color: '#f97316', time: '10:38', text: 'Perfekt. Deployment ist approved ✅ Danke euch beiden!', self: true },
-    { sender: 'IT-Support', initials: 'IT', color: '#ef4444', time: '11:04', text: 'Reminder: Wartungsfenster heute Nacht 22-02 Uhr für Server-Updates. Bitte laufende Jobs vorher abschließen.', self: false },
-    { sender: 'Niklas Fauteck', initials: 'NF', color: '#f97316', time: '11:06', text: 'Danke für den Hinweis! Ich stelle die Monitoring-Alerts entsprechend stumm 🔕', self: true },
-    { sender: 'Anna Weber', initials: 'AW', color: '#a855f7', time: '11:15', text: 'Kurzes Update: Das neue KI-Workflow-Template für Pressemitteilungen ist jetzt in n8n verfügbar. Testet gerne mal!', self: false },
+    { sender: 'Max Müller', initials: 'MM', color: '#2563eb', time: '10:32', text: 'Hat jemand schon das neue Media Hub Deployment getestet? Bei mir lief der Health-Check gerade durch.', self: false },
+    { sender: 'Sarah Koch', initials: 'SK', color: '#be185d', time: '10:33', text: 'Ja, lief bei mir auch durch. Portainer zeigt alles grün an 👍', self: false },
+    { sender: 'Niklas Fauteck', initials: 'NF', color: '#c2410c', time: '10:35', text: 'Super! Ich check noch den Health-Endpoint und gebe dann grünes Licht für Production.', self: true },
+    { sender: 'Max Müller', initials: 'MM', color: '#2563eb', time: '10:37', text: 'Top, danke! Die Docker-Logs sehen auch sauber aus. Keine Fehler im neuen Container.', self: false },
+    { sender: 'Niklas Fauteck', initials: 'NF', color: '#c2410c', time: '10:38', text: 'Perfekt. Deployment ist approved ✅ Danke euch beiden!', self: true },
+    { sender: 'IT-Support', initials: 'IT', color: '#dc2626', time: '11:04', text: 'Reminder: Wartungsfenster heute Nacht 22-02 Uhr für Server-Updates. Bitte laufende Jobs vorher abschließen.', self: false },
+    { sender: 'Niklas Fauteck', initials: 'NF', color: '#c2410c', time: '11:06', text: 'Danke für den Hinweis! Ich stelle die Monitoring-Alerts entsprechend stumm 🔕', self: true },
+    { sender: 'Anna Weber', initials: 'AW', color: '#9333ea', time: '11:15', text: 'Kurzes Update: Das neue KI-Workflow-Template für Pressemitteilungen ist jetzt in n8n verfügbar. Testet gerne mal!', self: false },
   ];
 
   function chatListHtml() {
@@ -2912,7 +2912,7 @@ function buildTeams(body) {
             </div>
           </div>
           <div class="teams-desk-sb-bottom">
-            <div class="teams-desk-sb-avatar" style="background:#f97316">NF</div>
+            <div class="teams-desk-sb-avatar" style="background:#c2410c">NF</div>
           </div>
         </div>
         <div class="teams-desk-chatlist">
@@ -2949,14 +2949,14 @@ function buildJira(body) {
     { id: 'KOMM-4808', title: 'Dashboard: Power BI Integration testen', status: 'Todo', priority: '🟡', assignee: 'NF' },
   ];
   const statusColors = {
-    'In Progress': '#3b82f6', 'Review': '#8b5cf6', 'Done': '#10b981',
-    'Waiting for IT': '#f59e0b', 'Todo': '#6b7280',
+    'In Progress': '#1d4ed8', 'Review': '#6d28d9', 'Done': '#065f46',
+    'Waiting for IT': '#92400e', 'Todo': '#4b5563',
   };
   body.innerHTML = `
     <div class="mob-jira-wrap">
       <div class="mob-jira-header">
         <span style="font-weight:600">Sprint: März 2026</span>
-        <span style="font-size:11px;color:rgba(255,255,255,0.4)">5 Tickets</span>
+        <span style="font-size:11px;color:rgba(255,255,255,0.8)">5 Tickets</span>
       </div>
       <div class="mob-jira-list">
         ${tickets.map(t => `
@@ -2989,10 +2989,10 @@ function buildGitHub(body) {
     <div class="mob-gh-wrap">
       <div class="mob-gh-header">
         <span style="font-weight:600">fauteck</span>
-        <span style="font-size:11px;color:rgba(255,255,255,0.4)">4 Repositories</span>
+        <span style="font-size:11px;color:rgba(255,255,255,0.55)">4 Repositories</span>
       </div>
       <div class="mob-gh-contrib">
-        <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:4px">Contribution-Aktivität</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.55);margin-bottom:4px">Contribution-Aktivität</div>
         <div class="mob-gh-grid">
           ${weeks.map(v => `<div class="mob-gh-cell" style="background:${levels[v]}"></div>`).join('')}
         </div>
@@ -3004,7 +3004,7 @@ function buildGitHub(body) {
             <div class="mob-gh-repo-desc">${r.desc}</div>
             <div class="mob-gh-repo-meta">
               <span>${r.lang}</span>
-              <span style="color:rgba(255,255,255,0.3)">${r.updated}</span>
+              <span style="color:rgba(255,255,255,0.55)">${r.updated}</span>
             </div>
           </div>
         `).join('')}
@@ -4732,7 +4732,7 @@ function buildPhotos(body) {
   body.style.overflow = 'hidden';
   body.style.display = 'flex';
   body.style.flexDirection = 'column';
-  body.innerHTML = '<div class="photos-loading" style="padding:40px;text-align:center;color:#888">Lade Fotos…</div>';
+  body.innerHTML = '<div class="photos-loading" style="padding:40px;text-align:center;color:var(--text-muted)">Lade Fotos…</div>';
 
   loadBlogPosts().then(allPosts => {
     // Bilder aus den Blog-Beiträgen extrahieren (Markdown ![alt](src))
