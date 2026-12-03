@@ -528,7 +528,10 @@ a:hover { text-decoration: underline; }
   outline: none;
 }
 .desktop-icon:hover { background: rgba(255,255,255,0.08); }
-.desktop-icon:focus { background: rgba(82,183,136,0.14); outline: 1.5px solid rgba(82,183,136,0.4); }
+/* Kein eigenes outline: .desktop-icon:focus (0,2,0) schlug den Ring am
+   Dateiende (:focus-visible, 0,1,0) und setzte 1,5 px Gruen bei 40 % Deckkraft
+   dagegen — 2,2:1 auf dem Desktop. Jetzt greift focus-ring-os (9,2:1). */
+.desktop-icon:focus { background: rgba(82,183,136,0.14); }
 .desktop-icon.selected { background: rgba(82,183,136,0.2); }
 
 .icon-wrap {
