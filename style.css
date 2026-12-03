@@ -63,6 +63,7 @@
      #74c69d erreicht 9,2:1 auf dem Desktop-Grund; der alte Wert
      rgba(82,183,136,0.25) kam auf 1,6:1 und riss die 3:1 aus WCAG 2.2. */
   --focus-ring-color: var(--accent-light);
+  --focus-ring-win:   #368d63;
 
   /* z-index — Skala aus DESIGN.md. Werte oberhalb von --z-system sind die
      Schirme, die selbst den Sperrbildschirm ueberlagern duerfen. */
@@ -933,7 +934,7 @@ a:hover { text-decoration: underline; }
   transition: background 0.1s;
 }
 .fm-sidebar-item:hover { background: rgba(0,0,0,0.07); }
-.fm-sidebar-item.active { background: var(--accent); color: white; }
+.fm-sidebar-item.active { background: var(--accent); color: var(--text-primary); }
 .fm-sidebar-item .fm-si-icon { font-size: 14px; }
 
 .fm-main {
@@ -1712,7 +1713,7 @@ a:hover { text-decoration: underline; }
 }
 .cl-ver-current .cl-ver-tag {
   background: var(--accent);
-  color: white;
+  color: var(--text-primary);
 }
 .cl-ver-date {
   font-size: 11.5px;
@@ -1789,7 +1790,7 @@ a:hover { text-decoration: underline; }
   padding: 6px 14px;
   border-radius: 6px;
   background: var(--accent);
-  color: white;
+  color: var(--text-primary);
   font-size: 12px;
   font-weight: 600;
   border: none;
@@ -3078,7 +3079,7 @@ kbd.search-esc {
   text-decoration: none; color: #374151; padding: 3px 0;
   font-size: 11px; transition: color 0.12s;
 }
-.ol-desk-contact-link:hover { color: #0078d4; }
+.ol-desk-contact-link:hover { color: #106ebe; }
 .ol-desk-contact-icon { font-size: 13px; width: 16px; text-align: center; font-weight: 700; }
 
 /* Mail list (middle column) */
@@ -5365,7 +5366,8 @@ kbd.search-esc {
   clip: auto;
   white-space: normal;
   background: var(--accent);
-  color: #fff;
+  /* Dunkle Schrift auf Gruen (6,7:1); Weiss kam nur auf 2,5:1. */
+  color: var(--text-primary);
   font-size: 14px;
   font-weight: 600;
   border-radius: 6px;
@@ -5390,7 +5392,8 @@ kbd.search-esc {
   white-space: nowrap;
 }
 .tb-contact-btn:hover {
-  background: var(--accent);
+  /* Dunkler statt heller: --accent hinter weisser Schrift kam auf 2,5:1. */
+  background: color-mix(in srgb, var(--accent-dark) 80%, #000);
 }
 .tb-contact-btn svg {
   flex-shrink: 0;
@@ -5490,7 +5493,7 @@ kbd.search-esc {
   white-space: nowrap;
 }
 .ap-cv-download:hover {
-  background: var(--accent);
+  background: color-mix(in srgb, var(--accent-dark) 80%, #000);
   text-decoration: none;
 }
 
@@ -5576,7 +5579,7 @@ kbd.search-esc {
   cursor: pointer;
   transition: background 0.2s;
 }
-.onb-next:hover { background: var(--accent); }
+.onb-next:hover { background: color-mix(in srgb, var(--accent-dark) 80%, #000); }
 
 /* ───────────────────────────────────────────────────
    BLOG (Texteditor)
@@ -5830,7 +5833,7 @@ kbd.search-esc {
 }
 .blog-ov-excerpt {
   font-size: 13px;
-  color: #64748b;
+  color: var(--text-muted);
   margin-top: 4px;
   line-height: 1.45;
   white-space: nowrap;
@@ -6219,6 +6222,21 @@ kbd.search-esc {
 :focus-visible {
   outline: 3px solid var(--focus-ring-color);
   outline-offset: 2px;
+}
+
+/* In den Fenstern wechselt der Grund von App zu App zwischen hell und dunkel.
+   #74c69d kam auf hellen Fensterkoerpern nur auf 1,9 bis 2,0:1. Das mittlere
+   Gruen haelt 3:1 auf beiden Seiten (4,1 auf Weiss, 3,1 auf #e0e0e0, 3,3 auf
+   #2b2b4f, 4,6 auf #0d1117). */
+.win-body :focus-visible,
+#mob-win-body :focus-visible {
+  outline-color: var(--focus-ring-win);
+}
+
+/* Home-Assistant-Kopf und -Seitenleiste sind Markenblau: dort nur Weiss (5,8:1). */
+.ha2-topnav :focus-visible,
+.ha2-sidebar :focus-visible {
+  outline-color: #fff;
 }
 
 /* Eingabefelder liegen buendig in ihrem Container — ein Ring nach aussen

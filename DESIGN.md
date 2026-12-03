@@ -129,6 +129,7 @@ elevation:
   # box-shadow, den ein Schatten-Ring bei gleicher Spezifitaet verdraengen wuerde.
   focus-ring-content: "outline: 3px solid #2d6a4f; outline-offset: 2px"
   focus-ring-os:      "outline: 3px solid #74c69d; outline-offset: 2px"
+  focus-ring-os-window: "outline-color: #368d63"   # in .win-body/#mob-win-body: 3:1 auf hellen und dunklen App-Flaechen
 
 # ── Z-index scale ─────────────────────────────────────────────────────────────
 z-index:
@@ -474,6 +475,15 @@ are two:
 |---|---|---|---|
 | `focus-ring-content` | `3px solid #2d6a4f`, offset 2 px | white (`content-bg`) | 6.4:1 |
 | `focus-ring-os` | `3px solid #74c69d`, offset 2 px | `#0c1218` | 9.2:1 |
+| `focus-ring-os-window` | `#74c69d` → `#368d63` inside window bodies | white / `#e0e0e0` / `#0d1117` / `#2b2b4f` | 4.1 / 3.1 / 4.6 / 3.3:1 |
+
+Inside app windows the ground flips between light and dark from app to app;
+`#74c69d` dropped to 1.9:1 on the light bodies. `--focus-ring-win` is the
+one green that holds 3:1 on both sides. The Home Assistant header and sidebar
+(brand blue) use a white ring (5.8:1).
+
+Hover never lightens a dark button behind white text: `--accent` there drops
+to 2.5:1. Hover darkens instead (`color-mix(in srgb, var(--accent-dark) 80%, #000)`).
 
 Both are `outline`, not `box-shadow`. Eleven components in `style.css` set
 their own `box-shadow`, and a shadow-based ring at equal specificity either
