@@ -6,30 +6,34 @@
   <title>OS-Kit · Design-System</title>
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="../fonts/fonts.css">
+  <!-- Die Werte kommen aus der echten OS-CSS. Das Kit benennt sie nur um und
+       kopiert keine Farbe: aendert sich style.css, zieht das Kit mit. -->
+  <link rel="stylesheet" href="../style.css">
   <style>
     :root {
-      --os-accent: #52b788;
-      --os-surface-desktop: #0c1218;
-      --os-surface-panel: rgba(10, 14, 22, 0.97);
-      --os-win-tb-active: #1f3d2e;
-      --os-win-tb-idle: #182c21;
-      --os-win-border: rgba(82, 183, 136, 0.22);
-      --os-win-body: #f7f8f6;
-      --os-text-titlebar: #d4ede2;
-      --os-text-primary: #1a1f2c;
-      --os-text-secondary: #4a5568;
-      --os-term-bg: #0d1117;
-      --os-term-text: #e6edf3;
-      --os-status-success: #52b788;
-      --os-status-warning: #e3b341;
-      --os-status-info: #79c0ff;
-      --os-btn-close: #ff6058;
-      --os-btn-min: #febc2e;
-      --os-btn-max: #28c840;
-      --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --os-accent: var(--accent);
+      --os-surface-desktop: var(--desktop-bg);
+      --os-surface-panel: var(--panel-bg);
+      --os-win-tb-active: var(--win-tb-active);
+      --os-win-tb-idle: var(--win-tb-idle);
+      --os-win-border: var(--win-border);
+      --os-win-body: var(--win-body);
+      --os-text-titlebar: var(--win-tb-text);
+      --os-text-primary: var(--text-primary);
+      --os-text-secondary: var(--text-secondary);
+      --os-term-bg: var(--term-bg);
+      --os-term-text: var(--term-text);
+      --os-status-success: var(--term-green);
+      --os-status-warning: var(--term-yellow);
+      --os-status-info: var(--term-blue);
+      --os-btn-close: var(--btn-close);
+      --os-btn-min: var(--btn-min);
+      --os-btn-max: var(--btn-max);
+      --font-sans: var(--font-ui);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* style.css ist fuer den Vollbild-Desktop gebaut (kein Scrollen, keine
+       Textauswahl). Das Kit ist eine normale Seite. */
+    html, body { height: auto; overflow: auto; user-select: auto; }
     body {
       font-family: var(--font-sans);
       background: var(--os-surface-desktop);
@@ -80,22 +84,14 @@
     }
 
     /* Window */
-    .window {
+    .kit-window {
       background: var(--os-win-body);
       border-radius: 10px;
       overflow: hidden;
       color: var(--os-text-primary);
     }
-    .window--idle {
-      box-shadow:
-        0 16px 56px rgba(0,0,0,0.55),
-        0 0 0 1px var(--os-win-border);
-    }
-    .window--focused {
-      box-shadow:
-        0 24px 72px rgba(0,0,0,0.65),
-        0 0 0 1.5px var(--os-accent);
-    }
+    .kit-window--idle { box-shadow: var(--win-shadow); }
+    .kit-window--focused { box-shadow: var(--win-shadow-act); }
     .titlebar {
       display: flex;
       align-items: center;
@@ -107,7 +103,7 @@
       letter-spacing: 0.5px;
       font-weight: 500;
     }
-    .window--idle .titlebar { background: var(--os-win-tb-idle); }
+    .kit-window--idle .titlebar { background: var(--os-win-tb-idle); }
     .traffic-lights { display: flex; gap: 6px; }
     .traffic-lights span {
       width: 12px; height: 12px; border-radius: 50%;
@@ -137,7 +133,7 @@
       width: 8px; height: 8px;
       border-radius: 50%;
       background: var(--os-status-success);
-      box-shadow: 0 0 8px rgba(82, 183, 136, 0.6);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--os-accent) 60%, transparent);
     }
     .taskbar-task {
       font-size: 12px;
@@ -146,7 +142,7 @@
       border-radius: 4px;
       background: rgba(255,255,255,0.04);
     }
-    .taskbar-task.active { background: rgba(82, 183, 136, 0.18); }
+    .taskbar-task.active { background: color-mix(in srgb, var(--os-accent) 18%, transparent); }
     .taskbar-spacer { flex: 1; }
     .taskbar-clock {
       font-family: var(--font-mono);
@@ -166,7 +162,7 @@
     }
     .desk-icon-tile {
       width: 56px; height: 56px;
-      background: rgba(82, 183, 136, 0.18);
+      background: color-mix(in srgb, var(--os-accent) 18%, transparent);
       border-radius: 12px;
       display: flex;
       align-items: center;
@@ -209,7 +205,7 @@
       cursor: default;
       color: var(--os-text-titlebar);
     }
-    .context-menu li:hover { background: rgba(82, 183, 136, 0.18); }
+    .context-menu li:hover { background: color-mix(in srgb, var(--os-accent) 18%, transparent); }
     .context-menu li.disabled { color: var(--os-text-secondary); }
     .context-menu hr {
       border: none;
@@ -218,7 +214,7 @@
     }
 
     /* Terminal */
-    .terminal {
+    .kit-terminal {
       background: var(--os-term-bg);
       color: var(--os-term-text);
       font-family: var(--font-mono);
@@ -258,7 +254,7 @@
 
     <div class="panel">
       <span class="panel-label">Window — focused</span>
-      <div class="window window--focused">
+      <div class="kit-window kit-window--focused">
         <div class="titlebar">
           <div class="traffic-lights">
             <span class="tl-close"></span>
@@ -277,7 +273,7 @@
 
     <div class="panel">
       <span class="panel-label">Window — idle</span>
-      <div class="window window--idle">
+      <div class="kit-window kit-window--idle">
         <div class="titlebar">
           <div class="traffic-lights">
             <span class="tl-close"></span>
@@ -352,7 +348,7 @@
 
     <div class="panel">
       <span class="panel-label">Terminal</span>
-      <pre class="terminal"><span class="term-path">~/website</span> <span class="term-prompt">$</span> ls -la
+      <pre class="kit-terminal"><span class="term-path">~/website</span> <span class="term-prompt">$</span> ls -la
 total 48
 drwxr-xr-x  os/   blog/   full/
 -rw-r--r--  shared.css  style.css

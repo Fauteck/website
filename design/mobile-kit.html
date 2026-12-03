@@ -6,17 +6,24 @@
   <title>Mobile-Kit · Design-System</title>
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="../fonts/fonts.css">
+  <!-- Die Werte kommen aus der echten OS-CSS. Das Kit benennt sie nur um und
+       kopiert keine Farbe: aendert sich style.css, zieht das Kit mit. -->
+  <link rel="stylesheet" href="../style.css">
   <style>
     :root {
-      --os-accent: #52b788;
-      --os-accent-dim: rgba(82, 183, 136, 0.15);
-      --os-surface: #0c1218;
-      --os-text: #d4ede2;
-      --os-text-muted: #718096;
-      --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --os-accent: var(--accent);
+      --os-accent-dim: var(--accent-dim);
+      --os-surface: var(--desktop-bg);
+      --os-text: var(--win-tb-text);
+      /* #718096 kam hier auf 3,7 bis 4,1:1; --text-dim haelt 5:1 auf allen Karten. */
+      --os-text-muted: var(--text-dim);
+      --os-warm: var(--term-yellow);
+      --os-info: var(--term-blue);
+      --font-sans: var(--font-ui);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* style.css ist fuer den Vollbild-Desktop gebaut (kein Scrollen, keine
+       Textauswahl). Das Kit ist eine normale Seite. */
+    html, body { height: auto; overflow: auto; user-select: auto; }
     body {
       font-family: var(--font-sans);
       background: #1a1f2c;
@@ -76,7 +83,7 @@
     .frame-screen {
       width: 100%;
       height: 100%;
-      background: linear-gradient(180deg, #0c1218 0%, #1a2532 100%);
+      background: linear-gradient(180deg, var(--os-surface) 0%, #1a2532 100%);
       border-radius: 32px;
       overflow: hidden;
       position: relative;
@@ -109,7 +116,7 @@
       text-align: center;
       margin-top: 2rem;
     }
-    .lock-date {
+    .kit-lock-date {
       font-size: 13px;
       color: var(--os-text-muted);
       text-align: center;
@@ -137,8 +144,8 @@
       color: var(--os-text-muted);
     }
     .status-chip--warm {
-      background: rgba(227, 179, 65, 0.15);
-      color: #e3b341;
+      background: color-mix(in srgb, var(--os-warm) 15%, transparent);
+      color: var(--os-warm);
     }
 
     .pin-pad {
@@ -289,7 +296,7 @@
           <div class="notch"></div>
           <div class="lock">
             <div class="lock-clock">14:32</div>
-            <div class="lock-date">Mittwoch · 06. Mai</div>
+            <div class="kit-lock-date">Mittwoch · 06. Mai</div>
 
             <div class="lock-status-row">
               <span class="status-chip">Focus: 92%</span>
@@ -341,7 +348,7 @@
             </div>
 
             <div class="notif-card">
-              <div class="notif-icon" style="background: rgba(227,179,65,0.18); color: #e3b341;">☕</div>
+              <div class="notif-icon" style="background: color-mix(in srgb, var(--os-warm) 18%, transparent); color: var(--os-warm);">☕</div>
               <div class="notif-body">
                 <div class="notif-title">Kaffeepausen-Themen</div>
                 <div class="notif-text">3 neue Notizen aus dem Coaching-Slot.</div>
@@ -350,7 +357,7 @@
             </div>
 
             <div class="notif-card">
-              <div class="notif-icon" style="background: rgba(121,192,255,0.18); color: #79c0ff;">🛠</div>
+              <div class="notif-icon" style="background: color-mix(in srgb, var(--os-info) 18%, transparent); color: var(--os-info);">🛠</div>
               <div class="notif-body">
                 <div class="notif-title">Smart-Home</div>
                 <div class="notif-text">Heizkörper Wohnzimmer kalibriert.</div>
@@ -359,7 +366,7 @@
             </div>
 
             <div class="notif-card">
-              <div class="notif-icon" style="background: rgba(82,183,136,0.18);">✓</div>
+              <div class="notif-icon" style="background: color-mix(in srgb, var(--os-accent) 18%, transparent);">✓</div>
               <div class="notif-body">
                 <div class="notif-title">CI</div>
                 <div class="notif-text">Branch <code>claude/implement-project-designs-1eHEm</code> grün.</div>

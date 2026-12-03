@@ -25,6 +25,7 @@ colors:
   os-text-primary:     "#1a1f2c"
   os-text-secondary:   "#4a5568"
   os-text-muted:       "#5c6778"   # 4.7:1 auf #e8e9ec; #718096 kam auf 3.3:1
+  os-text-dim:         "#8b949e"   # gedaempft auf dunklem Grund: 5.1:1 auf #232323, 6.3:1 auf #080e14
   os-text-titlebar:    "#d4ede2"
 
   # OS layer — terminal / semantic
@@ -280,6 +281,15 @@ Terminal semantics reuse the accent as `success`, supplemented by
 intentionally close to GitHub's dark-mode syntax colors so developers feel
 at home.
 
+Muted text has one token per ground: `os-text-muted` (`#5c6778`) on the
+light window bodies, `os-text-dim` (`#8b949e`) on dark grounds (boot screen,
+games, dark app surfaces). White text on dark grounds goes no lower than
+`rgba(255,255,255,0.5)` (0.6 on the lighter panels); the old 0.3–0.4
+reached only 2.2–3.8:1.
+
+On a green surface (`#52b788`: badges, the active taskbar tile) text and
+icons are dark (`os-text-primary`, 6.7:1), never white (2.5:1).
+
 Traffic-light window buttons (`#ff6058` / `#febc2e` / `#28c840`) follow the
 macOS convention; they are purely decorative on this Linux-themed UI, which
 is part of the joke.
@@ -291,6 +301,9 @@ alternates keep the CV readable in ambient light. The accent stays in the
 brand green of the OS layer (`#52b788`). On white it only works as a surface
 or border: text and buttons with white labels use `content-accent-dark`
 (`#2d7d55`, 5.0:1), focus rings use `content-accent-focus` (`#2d6a4f`).
+On the green tint `rgba(82,183,136,0.12)` (project results in `/full/`)
+`#2d7d55` drops to 4.3:1 — text there uses `content-accent-focus` (5.5:1).
+Icons on a `#52b788` tile are dark (`content-primary`), not white.
 
 ### Semantic color roles
 | Token | Hex | Role |
@@ -574,6 +587,18 @@ The boundary is testable: a hex literal in `shared.css` is a defect, because
 the content layer has no costumes. `scripts/guard.mjs` checks that file, not
 `style.css`.
 
+**Don't** let a costume excuse low contrast. An app may imitate the look of
+Outlook or Teams, but its text still needs 4.5:1: pick the darker step of the
+same hue (`#106ebe` instead of `#0078d4` on light grey, `-700` instead of
+`-500` for coloured status text, `-600`/`-700` behind white avatar
+initials). Exempt are only logotypes (the Google Photos wordmark), emoji,
+disabled controls and purely decorative graphics next to a text label.
+
+**Do** keep the showcase pages in `design/` free of copied values.
+`os-kit.html` and `mobile-kit.html` load `style.css` and map their
+`--os-*` names onto its tokens; `form-states.html` and `blog-post.html` load
+`shared.css`. A new kit does the same.
+
 ---
 
 ## Agent Prompt Guide
@@ -589,7 +614,8 @@ betroffen ist: Seiten unter `/`, `/full/`, `/blog/` sind Content-Layer,
 | Wenn du … baust | nimm | nicht |
 |---|---|---|
 | eine neue Content-Seite | das Gerüst von `kontakt.html`: `fonts/fonts.css` + `shared.css`, Skip-Link `.sr-only.sr-only-focusable`, Platzhalter `#shared-nav`, `#shared-footer` (mit statischer Fassung), `#shared-overlays`, dann `components.js` **vor** `shared.js` | eigene Navigation oder eigenen Footer im Markup; `aria-current` von Hand (setzt `components.js`) |
-| eine Textfarbe | `--text`, `--text-secondary`, für Grün `--accent-dark` | `--accent` als Textfarbe (2,5:1 auf Weiß); Hex in `shared.css` (`guard: farbe`) |
+| eine Textfarbe | `--text`, `--text-secondary`, für Grün `--accent-dark` (auf grüner Tönung `--accent-focus`) | `--accent` als Textfarbe (2,5:1 auf Weiß); Hex in `shared.css` (`guard: farbe`) |
+| ein Icon | `currentColor` mit `--accent-dark`; auf einer `--accent`-Kachel dunkel (`--primary`) | Weiß oder `--accent` als Strich auf Weiß bzw. Grün (2,4–2,5:1) |
 | eine grüne Fläche oder einen Rand | `--accent` | `--accent-dark` als Fläche hinter grünem Text |
 | einen Schatten im Content-Layer | `--shadow-1` … `--shadow-3`, `--shadow-modal` | `rgba(0,0,0,…)` (`guard: schatten`) |
 | einen Knopf | die Klasse der Seite: `.contact-btn` + `.contact-primary`/`.contact-secondary` (`index.html`), `.btn.btn-primary` (`kontakt.html`); im Dialog `.confirm-btn-ok`/`.confirm-btn-cancel` (`shared.css`) | eine weitere Kopie in einer neuen Seite — dann den Knopf erst nach `shared.css` heben |
@@ -598,14 +624,14 @@ betroffen ist: Seiten unter `/`, `/full/`, `/blog/` sind Content-Layer,
 | Tastaturfokus | nichts: `:focus-visible` in `shared.css` bzw. am Ende von `style.css` | `outline: none` ohne Ersatz; ein eigenes `outline` auf `:focus` (schlägt den Ring per Spezifität) |
 | Druck-Rückmeldung | `transform: var(--press-shift)` über `instant`, Selektor in die Liste in `shared.css` aufnehmen | `scale()` |
 | Ziffern, die sich ändern | `.tabular`, `<time>`, `<output>` (`tabular-nums`) | proportionale Ziffern |
-| Inhalt eines OS-Fensters | `.btn-primary` / `.btn-ghost`, `--text-primary` / `--text-secondary` / `--text-muted` auf `--win-body` | OS-Variablen in Content-Seiten oder umgekehrt |
+| Inhalt eines OS-Fensters | `.btn-primary` / `.btn-ghost`, `--text-primary` / `--text-secondary` / `--text-muted` auf `--win-body`; gedämpft auf dunklem Grund `--text-dim` | OS-Variablen in Content-Seiten oder umgekehrt; `#666`/`#6b7280` oder Weiß unter 0,5 Deckkraft auf Dunkel |
 | eine neue Ebene, einen Radius, eine Dauer | zuerst im YAML-Kopf (`z-index`, `rounded`, `animation`), dann in der CSS | einen Wert außerhalb der Skala (`guard: z-index`, `radien`, `motion`) |
 | einen Blogbeitrag | `blog/<slug>.md` + `node scripts/build.mjs` | die abgeleiteten Dateien von Hand (`posts.json`, `feed.xml`, `sitemap.xml`, `blog/<slug>.html`) |
 
 ### Regeln in einem Satz
 
 1. **Erst die Schicht bestimmen:** Content-Layer arbeitet mit `shared.css`, OS-Layer mit `style.css` — keine Variable wandert über die Grenze.
-2. **Grün hat zwei Rollen:** `#52b788` nur als Fläche oder Rand, Text und Buttons mit weißer Schrift in `--accent-dark` (5,0:1).
+2. **Grün hat zwei Rollen:** `#52b788` nur als Fläche oder Rand, Text und Buttons mit weißer Schrift in `--accent-dark` (5,0:1). **Weiß nie auf `#52b788`** (2,5:1) — weder Text noch Icon; auf der grünen Fläche ist die Schrift dunkel.
 3. **Kontrast nachrechnen, nicht schätzen:** Text 4,5:1 gegen die Fläche, auf der er steht (Seitengrund ist `--bg-light`, nicht Weiß), Grafik und Fokus-Ring 3:1.
 4. **Keine Hex-Werte im Content-Layer** außerhalb von `:root`; im OS-Layer sind sie nur im „Kostüm" einer simulierten App erlaubt.
 5. **Radien, Dauern und Ebenen nur aus der Skala** im YAML-Kopf; `npm run check` prüft das.
