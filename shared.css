@@ -26,7 +26,7 @@
   --font-mono: 'JetBrains Mono', 'Courier New', monospace;
 
   /* Fokus-Ring — DESIGN.md elevation.focus-ring-content.
-     #2d6a4f erreicht 6,5:1 auf Weiss; das Marken-Gruen #52b788 kommt deckend
+     #2d6a4f erreicht 6,4:1 auf Weiss; das Marken-Gruen #52b788 kommt deckend
      nur auf 2,5:1 und reisst die 3:1 aus WCAG 2.2 SC 1.4.11. */
   --focus-ring-color: var(--accent-focus);
 

@@ -176,8 +176,8 @@ components:
     radius:         "rounded.xl"
     shadow-idle:    "elevation.4"
     shadow-active:  "elevation.5"
-    titlebar-height: "28px"
-    border:         "1px solid colors.os-win-border"
+    titlebar-height: "34px"
+    border:         "kein border — der 1-px-Ring steckt in elevation.4 (os-win-border)"
     animation-open: "animation.duration.window-open animation.easing.snap"
     animation-close: "animation.duration.window-close animation.easing.default"
 
@@ -185,15 +185,15 @@ components:
     description: "Fixed taskbar anchored to the bottom of the desktop"
     height:      "44px"
     background:  "colors.os-surface-panel"
-    z-index:     "z-index.overlay"
+    z-index:     "z-index.panel"
 
   desktop-icon:
     description: "App launcher tile on the desktop surface"
-    size:        "72px"
-    icon-size:   "40px"
-    radius:      "rounded.xl"
+    size:        "80px breit (.desktop-icon)"
+    icon-size:   "52px (.icon-wrap), Glyphe 26px"
+    radius:      "rounded.lg (Kachel), rounded.2xl (.icon-wrap)"
     shadow:      "elevation.2"
-    shadow-hover: "elevation.3"
+    shadow-hover: "0 8px 20px rgba(0,0,0,0.5) plus translateY(-2px)"
 
   terminal:
     description: "Full-featured terminal emulator running inside a Window"
@@ -201,21 +201,21 @@ components:
     text:        "colors.os-term-text"
     font:        "typography.fonts.mono"
     font-size:   "typography.scale.base.size"
-    radius:      "rounded.sm"
+    radius:      "keiner — das Fenster schneidet ab (overflow: hidden)"
 
   context-menu:
     description: "Right-click popup with action items"
-    background:  "colors.os-surface-panel"
+    background:  "#131d15 (eigener gruengetoenter Grund, nicht os-surface-panel)"
     radius:      "rounded.lg"
     shadow:      "elevation.3"
-    border:      "1px solid colors.os-win-border"
+    border:      "1px solid rgba(82,183,136,0.18)"
     item-transition: "background animation.duration.instant"
 
   button:
-    description: "Interactive button — used in dialogs, toolbars, and forms"
+    description: "OS-Button in Fensterinhalten (.btn-primary / .btn-ghost)"
     radius:      "rounded.md"
-    padding:     "5px 12px"
-    transition:  "background animation.duration.normal, border-color animation.duration.normal"
+    padding:     "8px 18px"
+    transition:  "background animation.duration.normal, transform animation.duration.instant"
 
   badge:
     description: "Inline status label or tag"
@@ -227,7 +227,7 @@ components:
     description: "Fixed top navigation bar (content layer — shared.css)"
     background:  "colors.content-bg"
     border-bottom: "1px solid colors.content-border"
-    shadow:      "elevation.1"
+    shadow:      "elevation.content-1"
     z-index:     "z-index.panel"
 ---
 
@@ -311,9 +311,11 @@ A simple 8-point base grid. The panel height (44 px) and the primary spacing
 steps (8, 16, 24, 32, 48 px) all land on multiples of 4. Exceptions (`12 px`
 gap, `60 px` section padding) are used sparingly for optical corrections.
 
-**Breakpoints:** a single split at `768 px`. Below that threshold the desktop
-UI is hidden entirely and the mobile interface renders instead — these are two
-separate UIs, not a responsive adaptation of one.
+**Breakpoints:** the OS layer has a single split at `768 px`. Below that
+threshold the desktop UI is hidden entirely and the mobile interface renders
+instead — these are two separate UIs, not a responsive adaptation of one. The
+content layer is responsive in the usual sense and switches at other widths;
+see *Responsive Behavior*.
 
 ---
 
@@ -324,7 +326,7 @@ levels 4–5 are exclusive to the window manager.
 
 | Level | Use case |
 |-------|---------|
-| 1 | Cards, nav border (content layer) |
+| 1 | Small OS surfaces (the content layer uses `content-1`–`content-3`, see below) |
 | 2 | Desktop icons, tooltips |
 | 3 | Context menus, dropdowns |
 | 4 | Inactive window |
@@ -416,17 +418,19 @@ Command output uses semantic colors: prompts in `os-accent`, paths in
 
 ### Panel / Taskbar
 44 px tall, near-opaque dark glass (`rgba(10,14,22,0.97)`), pinned to the
-viewport bottom at `z-index: 5000`. No blur effect — performance on
+viewport bottom at `z-index.panel` (1000). No blur effect — performance on
 low-end devices matters more than the glassmorphism aesthetic.
 
 ### Desktop icons
-72×72 px tiles with a centered 40×40 px icon graphic. A `translateY(-2px)`
-lift on hover plus a larger shadow gives tactile feedback without animation
-complexity.
+80 px wide tiles (`lg` radius) with a centered 52×52 px icon plate
+(`.icon-wrap`, `2xl` radius, `elevation.2`). A `translateY(-2px)` lift on the
+plate plus a larger shadow on hover gives tactile feedback without animation
+complexity. Keyboard focus tints the tile and shows `focus-ring-os`.
 
 ### Context menu
-Matches panel background for visual continuity. `border-radius: lg` (8 px)
-and a green-tinted border tie it to the OS accent. Items transition
+Its own green-tinted near-black (`#131d15`), a step lighter than the panel so
+it separates from the desktop. `border-radius: lg` (8 px) and a green-tinted
+border tie it to the OS accent. Items transition
 background in `instant` (100 ms) to feel snappy.
 
 ---
@@ -441,8 +445,8 @@ are two:
 
 | Token | Value | On | Contrast |
 |---|---|---|---|
-| `focus-ring-content` | `3px solid #2d6a4f`, offset 2 px | white (`content-bg`) | 6.5:1 |
-| `focus-ring-os` | `3px solid #74c69d`, offset 2 px | `#0c1218` | 9.4:1 |
+| `focus-ring-content` | `3px solid #2d6a4f`, offset 2 px | white (`content-bg`) | 6.4:1 |
+| `focus-ring-os` | `3px solid #74c69d`, offset 2 px | `#0c1218` | 9.2:1 |
 
 Both are `outline`, not `box-shadow`. Eleven components in `style.css` set
 their own `box-shadow`, and a shadow-based ring at equal specificity either
@@ -453,7 +457,7 @@ required.
 
 The obvious candidate — the brand green `#52b788` at full opacity — reaches
 only **2.5:1** on white and fails; on the dark OS ground the same green
-reaches 7.7:1 and would pass. The previous single value
+reaches 7.6:1 and would pass. The previous single value
 `rgba(82,183,136,0.25)` reached 1.2:1 on white and 1.6:1 on the desktop:
 it failed on both. Both replacements are existing palette tokens
 (`os-accent-dark`, `os-accent-light`) — no new color enters the system.
@@ -497,8 +501,8 @@ Both layers share the brand green, so values may match — the variables stay
 separate so either layer can change without touching the other.
 
 **Don't** animate elements that are off-screen or hidden. Respect
-`prefers-reduced-motion` with a single media query block at the end of each
-CSS file.
+`prefers-reduced-motion` with one media query block per CSS file
+(`shared.css`, `style.css`, `blog/blog.css` each have exactly one).
 
 **Do** use `JetBrains Mono` only for terminal output, code, and display
 numerals. Body copy in a mono font degrades readability.
