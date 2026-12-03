@@ -27,7 +27,7 @@
     }
     textarea { resize: vertical; }
     textarea#body { min-height: 340px; font-family: var(--font-mono); font-size: .85rem; line-height: 1.5; }
-    input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(82,183,136,.15); }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent-focus); box-shadow: 0 0 0 3px rgba(82,183,136,.15); }
     .row { display: flex; gap: .6rem; }
     .row > * { flex: 1; }
     .btn { font-family: var(--font-sans); font-weight: 600; font-size: .88rem; border: none; border-radius: 8px;
@@ -35,14 +35,14 @@
     .btn:hover { background: #22303d; }
     .btn.secondary { background: var(--bg-light); color: var(--text); border: 1px solid var(--border); }
     .btn.secondary:hover { background: #eef0f2; }
-    .btn.accent { background: var(--accent); }
-    .btn.accent:hover { background: var(--accent-dark); }
+    .btn.accent { background: var(--accent-dark); }
+    .btn.accent:hover { background: var(--accent-focus); }
     .btn:disabled { opacity: .5; cursor: not-allowed; }
     .btn-row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-top: .4rem; }
     .imglist { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .82rem; }
     .imglist li { display: flex; align-items: center; gap: .5rem; padding: .35rem 0; border-top: 1px solid var(--border); }
     .imglist code { font-family: var(--font-mono); font-size: .78rem; color: var(--text-secondary); word-break: break-all; }
-    .imglist .thumb-badge { background: var(--accent); color: #fff; font-size: .68rem; padding: .1rem .4rem; border-radius: 4px; font-weight: 600; }
+    .imglist .thumb-badge { background: var(--accent-dark); color: #fff; font-size: .68rem; padding: .1rem .4rem; border-radius: 4px; font-weight: 600; }
     .imglist button { margin-left: auto; background: none; border: 1px solid var(--border); border-radius: 6px; padding: .2rem .5rem; cursor: pointer; font-size: .78rem; }
     .preview { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.1rem; background: var(--bg); min-height: 340px; overflow-wrap: anywhere; }
     .preview img { max-width: 100%; height: auto; border-radius: 8px; }
