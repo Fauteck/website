@@ -246,9 +246,25 @@ thinking, the terminal proves technical depth, the mini-games prove patience.
 **Primary audiences:** recruiters and HR professionals, potential coaching
 clients looking for a credible digital-transformation partner.
 
+### Abweichungen vom geteilten Fauteck-Design-System
+
+Das geteilte System (Wiki „Fauteck Design-System (geteilt)") beschreibt die
+Apps der Familie. Diese Seite ist keine App und weicht bewusst ab; die
+Begründung je Punkt ist im Wiki noch offen.
+
+| Geteilt | Hier | Wo im Code |
+|---|---|---|
+| Inter als Hausschrift | IBM Plex Sans, dazu JetBrains Mono für Display-Ziffern | `--font-sans` (`shared.css`), `--font-ui` (`style.css`) |
+| Marken-Blau | Grün: `--accent` `#52b788` als Fläche/Rand, `--accent-dark` `#2d7d55` für Text und Buttons | `shared.css` `:root` |
+| Button-Radius 8 px | Pill (`9999px`) für die Kontaktknöpfe, 8 px nur im Bestätigungsdialog | `.contact-btn` (`index.html`), `.confirm-btn` |
+| Flache Schatten ohne Hover-Lift | Karten heben sich beim Hover an (`translateY(-2px)` u. a.) | `.card`, `.post-item`, `.expertise-card`, `.project-card` |
+| Card-Radius 12 px | 12 px auf der Startseite, 10 px in Blog und CV | `.card` vs. `.post-item`, `.project-card` |
+| Breakpoints 992 / 768 / 576 px | Content-Layer vor allem 968 / 600 px, OS-Layer 768 px | siehe *Responsive Behavior* |
+| Seitenleiste, untere Navigation, FAB | gibt es nicht — obere Navigation, mobil als Klappmenü | `components.js`, `shared.css` |
+
 ---
 
-## Color system
+## Colors
 
 The palette is split across two rendering layers that never coexist on screen.
 
@@ -305,7 +321,7 @@ broadcast-style cadence.
 
 ---
 
-## Layout & spacing
+## Layout
 
 A simple 8-point base grid. The panel height (44 px) and the primary spacing
 steps (8, 16, 24, 32, 48 px) all land on multiples of 4. Exceptions (`12 px`
@@ -319,7 +335,7 @@ see *Responsive Behavior*.
 
 ---
 
-## Elevation & depth
+## Elevation & Depth
 
 Five shadow levels create a clear hierarchy. Levels 1–3 are general-purpose;
 levels 4–5 are exclusive to the window manager.
@@ -433,11 +449,9 @@ it separates from the desktop. `border-radius: lg` (8 px) and a green-tinted
 border tie it to the OS accent. Items transition
 background in `instant` (100 ms) to feel snappy.
 
----
+### Focus & interaction states
 
-## Focus & interaction states
-
-### Focus ring
+#### Focus ring
 
 WCAG 2.2, SC 1.4.11 (Non-text Contrast) requires a focus indicator to reach
 **3:1** against its background. One value cannot serve both layers, so there
@@ -467,7 +481,7 @@ same file replaces the ring. In `style.css` the global rule at the top of
 the file provides it; a component that removes the outline without offering
 a substitute is a defect, not a style.
 
-### Press feedback
+#### Press feedback
 
 Every interactive element gives a press response — on touch there is no
 hover, so without `:active` a tap has no feedback at all. The gesture is
@@ -478,11 +492,48 @@ edge, and the amount of movement depends on the element's width, so the same
 gesture feels different in different places. A 1 px drop reads the same
 everywhere.
 
-### Numerals
+#### Numerals
 
 Anything that updates in place — clock, counters, percentages, progress
 readouts — sets `font-variant-numeric: tabular-nums`. Proportional digits
 change width between `1` and `8`, so an updating number visibly jitters.
+
+---
+
+## Responsive Behavior
+
+Zwei Schichten, zwei Arten von „responsive": Der Content-Layer passt **ein**
+Layout an, der OS-Layer **tauscht** die Oberfläche bei 768 px komplett aus.
+
+### Content-Layer (`shared.css`, `blog/blog.css`, Seiten-`<style>`)
+
+| Breite | Wo | Verhalten |
+|---|---|---|
+| > 968 px | `shared.css` | Navigation als Zeile (`nav ul`, `gap: 3rem`), Inhalt in `.nav-inner` bis 1200 px |
+| ≤ 968 px | `shared.css` | `nav ul` verschwindet, `.mobile-toggle` (echter `<button>`, 44 × 44 px, `aria-expanded`) klappt die Liste als Spalte unter der Leiste auf |
+| ≤ 968 px | `full/index.html` | Projektkarten einspaltig, kleineres Kopf-Foto |
+| ≤ 768 px | `blog/blog.css` | `.blog-layout` verliert die 220-px-Seitenleiste, eine Spalte |
+| ≤ 700 px | `blog/blog.css` | Vor/Zurück-Navigation unter Beiträgen einspaltig |
+| ≤ 640 px | `full/index.html` | engere Abschnitts-Innenabstände |
+| ≤ 600 px | `shared.css`, `index.html`, `kontakt.html`, `impressum.html`, `blog/blog.css` | Navigation mit 1,5 rem Rand; Kartenraster und Kontaktknöpfe einspaltig; kleinere Überschrift |
+| ≤ 560 px | `blog/blog.css` | Bildergalerie einspaltig, Lightbox-Pfeile nach unten |
+
+- Lesebreite: `.container` mit `max-width: 820px` (Startseite, CV), im Blog 740 px unter 768 px.
+- **Touch-Ziele mindestens 44 px**: `.mobile-toggle`, `.contact-btn`, `.contact-link` setzen das ausdrücklich. Eine neue Schaltfläche tut es auch.
+- Es gibt **keine** Seitenleiste, keine untere Navigation und keinen FAB — die App-Anatomie des geteilten Systems gilt hier nicht.
+- Druck: `@media print` in `shared.css` blendet Navigation, Footer und Overlays aus und klappt eingeklappte CV-Abschnitte auf.
+- Die Werte sind gewachsen, nicht gesetzt: 968 / 768 / 700 / 640 / 600 / 560 px. Wer einen neuen Umbruch braucht, nimmt **968 oder 600**, die beiden, die `shared.css` vorgibt.
+
+### OS-Layer (`style.css`, `script.js`)
+
+| Breite | Verhalten |
+|---|---|
+| ≥ 768 px | Desktop: `#desktop`, `#windows-layer`, `#taskbar`, Anmeldebildschirm |
+| < 768 px | Telefon-Simulation: `#mobile-home`, `#mobile-window`, Sperrbildschirm; Desktop, Fenster und Taskleiste sind `display: none` |
+
+- Die CSS schaltet per Media-Query (`max-width: 767px` / `min-width: 768px`), einzelne Apps entscheiden in `script.js` beim Aufbau selbst (`window.innerWidth < 768`) und haben eine eigene `build…Mobile`-Fassung.
+- Eingabefelder im mobilen Fenster haben 16 px Schrift (`#mob-win-body .term-input`), damit iOS beim Fokus nicht zoomt.
+- Die Grenze steht im YAML-Kopf (`breakpoints`) und gilt nur für diese Schicht.
 
 ---
 
@@ -522,3 +573,63 @@ inside an app window is that app's costume.
 The boundary is testable: a hex literal in `shared.css` is a defect, because
 the content layer has no costumes. `scripts/guard.mjs` checks that file, not
 `style.css`.
+
+---
+
+## Agent Prompt Guide
+
+Kurzfassung für Coding-Agenten. Die Werte stehen im YAML-Kopf oben und im
+`:root` von `shared.css` (Content-Layer) bzw. `style.css` (OS-Layer); hier
+steht nur, **welchen Baustein** man nimmt. Zuerst klären, welche Schicht
+betroffen ist: Seiten unter `/`, `/full/`, `/blog/` sind Content-Layer,
+`/os/` ist der OS-Layer. Die beiden teilen keine Variablen.
+
+### Bausteine statt eigener Optik
+
+| Wenn du … baust | nimm | nicht |
+|---|---|---|
+| eine neue Content-Seite | das Gerüst von `kontakt.html`: `fonts/fonts.css` + `shared.css`, Skip-Link `.sr-only.sr-only-focusable`, Platzhalter `#shared-nav`, `#shared-footer` (mit statischer Fassung), `#shared-overlays`, dann `components.js` **vor** `shared.js` | eigene Navigation oder eigenen Footer im Markup; `aria-current` von Hand (setzt `components.js`) |
+| eine Textfarbe | `--text`, `--text-secondary`, für Grün `--accent-dark` | `--accent` als Textfarbe (2,5:1 auf Weiß); Hex in `shared.css` (`guard: farbe`) |
+| eine grüne Fläche oder einen Rand | `--accent` | `--accent-dark` als Fläche hinter grünem Text |
+| einen Schatten im Content-Layer | `--shadow-1` … `--shadow-3`, `--shadow-modal` | `rgba(0,0,0,…)` (`guard: schatten`) |
+| einen Knopf | die Klasse der Seite: `.contact-btn` + `.contact-primary`/`.contact-secondary` (`index.html`), `.btn.btn-primary` (`kontakt.html`); im Dialog `.confirm-btn-ok`/`.confirm-btn-cancel` (`shared.css`) | eine weitere Kopie in einer neuen Seite — dann den Knopf erst nach `shared.css` heben |
+| eine Karte | `.card` (Startseite, 12 px) oder `.post-item` (Blog, 10 px) | `div` mit eigenem Schatten und eigenem Radius |
+| einen Link zu OS oder Academy | `data-overlay="os"` bzw. `data-overlay="academy"` — `shared.js` öffnet den Bestätigungsdialog | ein eigenes Modal |
+| Tastaturfokus | nichts: `:focus-visible` in `shared.css` bzw. am Ende von `style.css` | `outline: none` ohne Ersatz; ein eigenes `outline` auf `:focus` (schlägt den Ring per Spezifität) |
+| Druck-Rückmeldung | `transform: var(--press-shift)` über `instant`, Selektor in die Liste in `shared.css` aufnehmen | `scale()` |
+| Ziffern, die sich ändern | `.tabular`, `<time>`, `<output>` (`tabular-nums`) | proportionale Ziffern |
+| Inhalt eines OS-Fensters | `.btn-primary` / `.btn-ghost`, `--text-primary` / `--text-secondary` / `--text-muted` auf `--win-body` | OS-Variablen in Content-Seiten oder umgekehrt |
+| eine neue Ebene, einen Radius, eine Dauer | zuerst im YAML-Kopf (`z-index`, `rounded`, `animation`), dann in der CSS | einen Wert außerhalb der Skala (`guard: z-index`, `radien`, `motion`) |
+| einen Blogbeitrag | `blog/<slug>.md` + `node scripts/build.mjs` | die abgeleiteten Dateien von Hand (`posts.json`, `feed.xml`, `sitemap.xml`, `blog/<slug>.html`) |
+
+### Regeln in einem Satz
+
+1. **Erst die Schicht bestimmen:** Content-Layer arbeitet mit `shared.css`, OS-Layer mit `style.css` — keine Variable wandert über die Grenze.
+2. **Grün hat zwei Rollen:** `#52b788` nur als Fläche oder Rand, Text und Buttons mit weißer Schrift in `--accent-dark` (5,0:1).
+3. **Kontrast nachrechnen, nicht schätzen:** Text 4,5:1 gegen die Fläche, auf der er steht (Seitengrund ist `--bg-light`, nicht Weiß), Grafik und Fokus-Ring 3:1.
+4. **Keine Hex-Werte im Content-Layer** außerhalb von `:root`; im OS-Layer sind sie nur im „Kostüm" einer simulierten App erlaubt.
+5. **Radien, Dauern und Ebenen nur aus der Skala** im YAML-Kopf; `npm run check` prüft das.
+6. **Der Fokus-Ring ist global** und ein `outline` — keine Komponente setzt ihn neu oder entfernt ihn ohne Ersatz.
+7. **Touch-Ziele mindestens 44 px**, Umbrüche im Content-Layer bei 968 oder 600 px, der OS-Layer tauscht bei 768 px die Oberfläche.
+8. **Bewegung nur über die Dauer-Skala**, und jede CSS-Datei hat genau einen `prefers-reduced-motion`-Block.
+
+### Prompt-Bausteine
+
+> *„Neue Content-Seite nach dem Gerüst von `kontakt.html`: Navigation, Footer und Overlays über `components.js`, Farben nur über die Variablen aus `shared.css`, Kontrast gegen `--bg-light` prüfen; danach `npm run check`."*
+
+> *„Im OS-Layer: Inhalt des Fensters mit `.btn-primary`/`.btn-ghost` und den `--text-*`-Variablen auf `--win-body`; keine Content-Variablen, kein eigener Fokus-Stil."*
+
+> *„Neuer Radius, neue Dauer oder neue Ebene? Erst im YAML-Kopf von DESIGN.md eintragen und begründen, dann in der CSS verwenden — nie umgekehrt."*
+
+### Sichtprüfung
+
+`npm run vorschau` (oder `node scripts/design-vorschau.mjs`) schreibt die
+Vorschau nach `.vorschau/` und liefert sie unter
+`http://127.0.0.1:4321/.vorschau/` aus: links der Content-Layer (hell), rechts
+der OS-Layer (dunkel). Farben samt Kontrast gegen die Flächen der Schicht,
+Schatten, Radien und die übrigen `:root`-Tokens werden zur Laufzeit aus der
+echten CSS gelesen; Knöpfe, Karten, Beitragszeile, Desktop-Icon und
+Kontextmenü sind aus den echten Seiten ausgeschnitten. Einen Dunkelmodus hat
+der Content-Layer nicht. Der Ordner `.vorschau/` steht in `.gitignore` und
+wird deshalb von GitHub Pages nie veröffentlicht; `--nur-schreiben` erzeugt
+die Dateien ohne Server, `PORT=…` wählt einen anderen Port.
