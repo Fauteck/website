@@ -53,6 +53,7 @@ describing a repository that no longer exists.
 ├── scripts/
 │   ├── build.mjs       # Derives posts.json, feed, sitemap, list block, post pages
 │   ├── guard.mjs       # Checks derived files, design scales, images, post quality
+│   ├── design-vorschau.mjs # Local design preview into .vorschau/ (gitignored, never deployed)
 │   └── lib/            # Dependency-free helpers (image header reader)
 ├── .github/
 │   └── workflows/      # guard.yml — runs scripts/guard.mjs on every push
@@ -68,7 +69,7 @@ describing a repository that no longer exists.
 ├── NOTICE              # Third-party licences (fonts)
 ├── CNAME               # Custom domain for GitHub Pages
 ├── .nojekyll           # Serve files starting with an underscore
-├── .gitignore          # Keeps .env files out of the repository
+├── .gitignore          # Keeps .env files and the local .vorschau/ out of the repository
 ├── robots.txt          # Crawler rules (blocks AI scrapers)
 ├── sitemap.xml         # GENERATED
 └── feed.xml            # RSS feed — GENERATED
