@@ -150,7 +150,7 @@ picture { display: contents; }
 
 .rss-cta svg {
   flex-shrink: 0;
-  color: var(--accent);
+  color: var(--accent-dark);
 }
 
 .rss-cta div { flex: 1; }

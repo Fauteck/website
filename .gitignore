@@ -6,3 +6,6 @@
 
 # Claude Code lokale Einstellungen
 .claude/settings.local.json
+
+# Design-Vorschau (scripts/design-vorschau.mjs) — lokal erzeugt, nie ausgeliefert
+.vorschau/

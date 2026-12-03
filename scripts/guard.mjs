@@ -142,7 +142,8 @@ if (!baum) {
   fail('baum', 'docs/architecture.md: Verzeichnisbaum nicht gefunden');
 } else {
   const genannt = new Set([...baum[1].matchAll(/^[├└]── ([^\s#]+)/gm)].map((m) => m[1].replace(/\/$/, '')));
-  const IGNORIEREN = new Set(['.git', '.claude']); // Werkzeug-Verzeichnisse, nicht Teil der Seite
+  // .vorschau ist gitignored und nur lokal vorhanden (scripts/design-vorschau.mjs).
+  const IGNORIEREN = new Set(['.git', '.claude', '.vorschau']); // Werkzeug-Verzeichnisse, nicht Teil der Seite
   for (const e of readdirSync(ROOT, { withFileTypes: true })) {
     if (IGNORIEREN.has(e.name)) continue;
     if (!genannt.has(e.name)) {

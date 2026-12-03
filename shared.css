@@ -17,13 +17,16 @@
   --bg-light: #F8F9FA;
   --bg-alt: #FAFBFC;
   --text: #2C3E50;
-  --text-secondary: #6C757D;
+  /* Zweittext: #646d75 erreicht 5,0:1 auf --bg-light (dem Seitengrund) und
+     4,5:1 auf --surface-hover. Das fruehere #6C757D kam auf dem Seitengrund
+     nur auf 4,45:1 und auf --surface-hover auf 4,0:1. */
+  --text-secondary: #646d75;
   --border: #E5E7EB;
   --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', 'Courier New', monospace;
 
   /* Fokus-Ring — DESIGN.md elevation.focus-ring-content.
-     #2d6a4f erreicht 6,5:1 auf Weiss; das Marken-Gruen #52b788 kommt deckend
+     #2d6a4f erreicht 6,4:1 auf Weiss; das Marken-Gruen #52b788 kommt deckend
      nur auf 2,5:1 und reisst die 3:1 aus WCAG 2.2 SC 1.4.11. */
   --focus-ring-color: var(--accent-focus);
 

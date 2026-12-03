@@ -158,7 +158,7 @@
 
         .contact-linkedin { background: #0A66C2; }
         .contact-email { background: #6C757D; }
-        .contact-kontakt { background: var(--accent, #52b788); color: var(--primary, #1a1a2e); }
+        .contact-kontakt { background: var(--accent-dark); color: #FFFFFF; }
         .contact-github { background: #24292E; }
         
         /* Section Styles */
@@ -274,7 +274,8 @@
         .expertise-icon svg {
             width: 100%;
             height: 100%;
-            stroke: #FFFFFF;
+            /* Dunkles Icon auf der gruenen Flaeche: Weiss kaeme nur auf 2,5:1. */
+            stroke: var(--primary);
         }
         
         .expertise-card:hover .expertise-icon {
@@ -401,7 +402,8 @@
             margin-top: 0.25rem;
             padding: 0.4rem 0.75rem;
             background: rgba(82, 183, 136, 0.12);
-            color: var(--accent-dark);
+            /* --accent-focus: 5,5:1 auf der getoenten Flaeche; --accent-dark kam auf 4,3:1. */
+            color: var(--accent-focus);
             border-radius: 6px;
             font-size: 0.82rem;
             font-weight: 600;
@@ -591,7 +593,7 @@
 
         .skill-tag:hover {
             border-color: var(--accent);
-            color: var(--accent);
+            color: var(--accent-dark);
         }
         
         /* Footer */
@@ -797,13 +799,6 @@
             border-width: 0;
         }
         
-        /* Focus styles */
-        a:focus,
-        button:focus {
-            outline: 2px solid var(--accent);
-            outline-offset: 2px;
-        }
-
         /* Zwischenzeugnis-Zitate */
         #references {
         }
@@ -829,7 +824,7 @@
         }
         .quote-card footer {
             font-size: 0.78rem;
-            color: var(--text-muted, #999);
+            color: var(--text-secondary);
             font-style: normal;
             letter-spacing: 0.3px;
             background: transparent;

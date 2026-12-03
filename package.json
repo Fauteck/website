@@ -5,7 +5,8 @@
   "description": "Persoenliche Website — statisch ausgeliefert, ohne Laufzeit-Abhaengigkeiten. Die Skripte leiten die abgeleiteten Dateien ab und rechnen sie nach.",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/guard.mjs"
+    "check": "node scripts/guard.mjs",
+    "vorschau": "node scripts/design-vorschau.mjs"
   },
   "engines": {
     "node": ">=18"
