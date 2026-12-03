@@ -55,7 +55,7 @@ colors:
 
   # Content layer — text & borders
   content-primary:     "#2C3E50"
-  content-text-secondary: "#6C757D"
+  content-text-secondary: "#646d75"   # 5.0:1 auf content-bg-light; #6C757D kam nur auf 4.45:1
   content-border:      "#E5E7EB"
 
 # ── Typography ───────────────────────────────────────────────────────────────
