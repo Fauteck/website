@@ -104,7 +104,8 @@ rounded:
   "4xl":  "20px"   # Geraeterahmen des simulierten Telefons
   "5xl":  "24px"   # Vollflaechige Panels im Mobil-Layer
   pill:   "9999px"
-  circle: "50%"
+  # circle: border-radius 50 % (Avatare, Punkte). Kein Token, weil die design.md-Spec
+  # nur px/rem/em erlaubt; im CSS steht 50% direkt.
 
 # ── Elevation / shadows ───────────────────────────────────────────────────────
 elevation:
