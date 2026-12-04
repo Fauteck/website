@@ -235,6 +235,8 @@ components:
 
 # niklasfauteck.de Design System
 
+> **In short:** Two layers: a dark “NiklasOS” desktop simulator and light reading pages, one green accent (darkened for text), IBM Plex Sans with JetBrains Mono for display figures, pill-shaped contact buttons.
+
 ## Overview
 
 **niklasfauteck.de** is the personal portfolio of Niklas Fauteck — project
