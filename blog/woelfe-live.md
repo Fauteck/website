@@ -1,5 +1,5 @@
 ---
-title: "Wölfe live: Handball im Revier, ohne handball.net zu verstehen"
+title: "Wölfe live: Handball im Revier, ohne Suchen auf handball.net"
 date: 2026-12-12
 tags: [Vibecoding, KI, Ehrenamt]
 excerpt: "Eher zufällig stand ich bei einem Spiel der B-Jugend der HSG Wölfe Voreifel in der Halle. Danach wollte ich nur wissen, wann das nächste Spiel ist. Daraus wurde Wölfe live, die Web-App des Vereins für alle Mannschaften im Revier."
@@ -7,15 +7,15 @@ thumb: images/woelfe-live/magazin-seite.jpg
 thumbAlt: "Die Seite über Wölfe live im Vereinsmagazin mit QR-Code, einem Handy mit der App und meinem Foto"
 ---
 
-# Wölfe live: Handball im Revier, ohne handball.net zu verstehen
+# Wölfe live: Handball im Revier, ohne Suchen auf handball.net
 
 Eigentlich war ich nur als Begleitung da.
 
-Saisoneröffnung der Wölfe Voreifel, ein Spiel der B-Jugend. Mein erstes Handballspiel überhaupt.
+Saisoneröffnung der HSG Wölfe Voreifel, der Handball-Spielgemeinschaft rund um Rheinbach. Ein Spiel der B-Jugend. Mein erstes Handballspiel überhaupt.
 
 Das Spiel war fesselnd. Danach wollte ich nur wissen, wann das nächste ist. Und wo. Und wie die Tabelle aussieht.
 
-Kleine Ideen eskalieren halt manchmal. Wenn man eigentlich nur einen Live-Ticker sucht.
+Das ist ein bisschen ausgeartet.
 
 ## Die Quelle, die alles hat
 
@@ -29,7 +29,7 @@ Dabei steckt in den Daten viel mehr drin. Tabellenverlauf, Torschützen, Saisonk
 
 Also habe ich mir mit Claude Code eine eigene Seite gebaut. Alles zu einer Mannschaft auf einer Seite, mit Grafiken und Statistiken. Dazu ein Telegram-Bot, der eine Stunde vor dem Anwurf Bescheid sagt und danach den Endstand schickt.
 
-Für mich allein.
+Erst nur für die B-Jugend. Für mich allein.
 
 ## Einfach mal gefragt
 
@@ -47,9 +47,9 @@ Und sie waren super hilfreich. Weil sie von Leuten kamen, die schon mehr als ein
 
 Ich hatte eins gesehen.
 
-Aus einer Mannschaft wurden alle. Herren, Damen, Jugend, Kinder.
+Aus einer Mannschaft wurden alle. Herren, Damen, Jugend, Kinder. Das ganze Revier, wie die Wölfe ihr Gebiet nennen.
 
-Seit dem 16. November läuft Wölfe live auf dem Server des Vereins unter app.woelfe-voreifel.de. Und steckt auf der Vereinsseite mit drin.
+Seit dem 16. November läuft Wölfe live auf dem Server des Vereins unter app.woelfe-voreifel.de. Und steckt auf der Vereinsseite mit drin. Der Code liegt offen auf GitHub, der Server gehört dem Verein. Fällt mir morgen ein Ziegel auf den Kopf, kann jemand anders weitermachen.
 
 ![Der Live-Ticker beim Heimspiel der Ersten gegen HBD Löwen Oberberg: oben der Spielstand 37:21 in der zweiten Halbzeit, darunter die letzten Tore mit Torschützen](images/woelfe-live/live-ticker.png)
 
@@ -69,8 +69,6 @@ Wer mag, legt sie über das Handysymbol als App auf den Startbildschirm.
 
 ![Die Startseite von Wölfe live auf dem Handy: oben das Wolfslogo, darunter die Kacheln Alle, Herren, Damen, Jugend männlich, Jugend weiblich und Kinder](images/woelfe-live/startseite.png)
 
-218 Commits bis heute.
-
 ## Wer hat's erfunden?
 
 So steht es im Vereinsmagazin der Wölfe Voreifel. Eine ganze Seite, mit QR-Code und meinem Foto. Diese Woche auch auf Instagram.
@@ -79,7 +77,7 @@ So steht es im Vereinsmagazin der Wölfe Voreifel. Eine ganze Seite, mit QR-Code
 
 Ich habe mich gefreut wie ein Kind.
 
-Eigentlich wollte ich nur wissen, wann das nächste Spiel ist.
+Kleine Ideen eskalieren halt manchmal. Wenn man eigentlich nur wissen will, wann das nächste Spiel ist.
 
 Steht jetzt in der App.
 
