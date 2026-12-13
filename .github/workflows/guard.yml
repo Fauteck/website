@@ -15,6 +15,12 @@ on:
 permissions:
   contents: read
 
+# Prüft nur eingecheckte Dateien, veröffentlicht nichts (GitHub Pages deployt `main` unabhängig von diesem
+# Workflow): Ein neuer Push auf denselben Branch oder PR ersetzt den laufenden Lauf.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   guard:
     runs-on: ubuntu-latest
