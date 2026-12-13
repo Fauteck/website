@@ -84,5 +84,5 @@ Steht jetzt in der App.
 ## Weiterlesen
 
 - [Wölfe live](https://app.woelfe-voreifel.de): die App selbst
-- [Die Vorstellung der Wölfe auf Instagram](https://www.instagram.com/p/Dg1-MVbCDl0/)
+- [Die Vorstellung der Wölfe auf Instagram](https://www.instagram.com/p/Dg1-MVbCDl0/?jplx=MTdqcDRzeDhyanp3cQ%3D%3D)
 - [Handballteck auf GitHub](https://github.com/Fauteck/handballteck): der Code, öffentlich
