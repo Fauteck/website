@@ -13,7 +13,7 @@ excerpt: "In meinem Home-Assistant-Dashboard steht ein kleines Haus. Es zeigt, w
 
 Wenn ich wissen will, ob zu Hause alles zu ist, schaue ich nicht in eine Liste. Ich schaue auf das Haus.
 
-Ein kleines Haus im Dashboard von Home Assistant. Türen verriegelt oder offen. Fenster gekippt. Licht an, wo Licht an ist. Davor der Himmel, so wie er gerade draußen ist.
+Ein kleines Haus im Dashboard von Home Assistant. Türen zu oder offen. Fenster gekippt. Licht an, wo Licht an ist. Davor der Himmel, so wie er gerade draußen ist.
 
 <!-- TODO Niklas: Screenshot nötig: Hausgrafik in der Ansicht „Über Eck“, am besten abends mit Licht und Dämmerung. Datei images/hausgrafik/ueber-eck.jpg plus WebP. Bitte vorher prüfen, dass nichts Privates erkennbar ist (Adresse, Namen im Dashboard, Kennzeichen). -->
 
@@ -37,7 +37,7 @@ Alle vier stehen auf derselben Bühne. Feste Fläche, doppelt so breit wie hoch.
 
 ## Was man sieht
 
-Türen sind verriegelt, entriegelt (dann mit Schloss-Symbol) oder offen, mit Spalt und Flügel. Gartentür und Kellertür lesen echte Kontaktsensoren.
+Türen sind zu oder offen, mit Spalt und Flügel.
 
 Fenster stehen gekippt, wenn sie gekippt sind.
 
