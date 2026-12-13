@@ -5,8 +5,66 @@
     <link>https://niklasfauteck.de/</link>
     <description>Projektmanager &amp; Coach für Digitale Transformation und KI-gestütztes Vibecoding. Niklas Fauteck verbindet seit über zehn Jahren Kommunikation, Technologie und digitale Transformation.</description>
     <language>de-de</language>
-    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0100</lastBuildDate>
     <atom:link href="https://niklasfauteck.de/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>Das Haus im Dashboard</title>
+      <link>https://niklasfauteck.de/blog/hausgrafik.html</link>
+      <guid isPermaLink="false">https://niklasfauteck.de/blog/#hausgrafik</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0100</pubDate>
+      <category>Vibecoding</category>
+      <category>KI</category>
+      <category>Smart Home</category>
+      <category>Home Assistant</category>
+      <category>Dashboard</category>
+      <description><![CDATA[
+<p><!-- TODO Niklas: Titelbild fehlt, deshalb im Frontmatter noch kein thumb/thumbAlt. Nach dem Screenshot ergänzen: thumb: images/hausgrafik/ueber-eck.jpg und thumbAlt. --></p>
+<p><!-- TODO Niklas: Entwurf. Nicht veröffentlichen, bevor Screenshots, Fakten und Ton geprüft sind. Offene Punkte stehen als Kommentare im Text und im PR. --></p>
+<p>Wenn ich wissen will, ob zu Hause alles zu ist, schaue ich nicht in eine Liste. Ich schaue auf das Haus.</p>
+<p>Ein kleines Haus im Dashboard von Home Assistant. Türen verriegelt oder offen. Fenster gekippt. Licht an, wo Licht an ist. Davor der Himmel, so wie er gerade draußen ist.</p>
+<p><!-- TODO Niklas: Screenshot nötig: Hausgrafik in der Ansicht „Über Eck“, am besten abends mit Licht und Dämmerung. Datei images/hausgrafik/ueber-eck.jpg plus WebP. Bitte vorher prüfen, dass nichts Privates erkennbar ist (Adresse, Namen im Dashboard, Kennzeichen). --></p>
+<h2>Warum eine Grafik</h2>
+<p>Home Assistant hat Listen, Kacheln, Kontaktsensoren. Alles da. Nur muss man die Zustände dann lesen.</p>
+<p>Ein Haus liest man nicht. Man sieht es.</p>
+<p>Gemalt habe ich das Haus nicht, ich habe es mit Claude Code gebaut. Als SVG, das sich aus den Zuständen in Home Assistant selbst zeichnet.</p>
+<p><!-- TODO Niklas: Anlass ergänzen. Was war der Auslöser, warum nicht die Standardkarten? Steht nicht im Wiki. --></p>
+<h2>Vier Ansichten, eine Bühne</h2>
+<p>Man kann das Haus von vier Seiten ansehen. Über Eck, von der Haustür, vom Garten und von der Straße. Umgeschaltet wird mit vier Chips unter dem Bild.</p>
+<p>Alle vier stehen auf derselben Bühne. Feste Fläche, doppelt so breit wie hoch. Beim Umschalten springt die Karte nicht, die neue Ansicht blendet kurz ein. Die Ansicht „Über Eck“ ist eine isometrische Darstellung derselben Fassaden. Ein eigenes Weltmodell für sie gibt es nicht mehr. Das war vorher anders, mit der Draufsicht im Garten waren es sogar drei.</p>
+<p><!-- TODO Niklas: Screenshots der anderen drei Ansichten (Haustür, Garten, Straße) als Galerie. Mehrere Bildzeilen ohne Leerzeile, dann entsteht ein Raster. Dateien images/hausgrafik/haustuer.jpg, garten.jpg, strasse.jpg plus WebP. --></p>
+<h2>Was man sieht</h2>
+<p>Türen sind verriegelt, entriegelt (dann mit Schloss-Symbol) oder offen, mit Spalt und Flügel. Gartentür und Kellertür lesen echte Kontaktsensoren.</p>
+<p>Fenster stehen gekippt, wenn sie gekippt sind.</p>
+<p>Der Himmel wird dunkler, wenn die Sonne tief steht. Der Mond hat die Phase von heute. Bei Schnee schneit es auf dem Bild, bei Nebel ist es diesig. Das Wetter kommt aus einer Wetterstation in Home Assistant.</p>
+<p>Licht gibt es als Schein am Fenster und als Fleck auf dem Boden. Im Garten sind die einzelnen Lichter eigene Punkte: Kirschbaum, Olivenbaum, die Ketten am Vordach. Und ein Balkonkraftwerk auf der Garage mit Leistung und Ladestand des Speichers.</p>
+<p>Tippt man eine Stelle an, geht der Dialog der Entität auf. Die Statuszeile darunter nennt Garage, Carport, Fenster und Post und ist verlinkt.</p>
+<p><!-- TODO Niklas: Stimmt die Liste so, wie sie heute im Dashboard läuft (Stand Wiki 05.12.)? Garten-Details (Pool, Brunnen, Mäher) bewusst weggelassen, bitte entscheiden, ob rein. --></p>
+<h2>Eine Quelle, zwei Orte</h2>
+<p>Der Zeichencode steht nicht in Home Assistant, sondern in Todoteck. Dort liegen reine Funktionen: Zustände rein, Grafik raus. Todoteck rendert sie in der eigenen App. Ein Generator macht daraus Vorlagen für Home Assistant.</p>
+<p>Das war die Entscheidung vom Oktober. Eine Quelle, kein Kopieren von Hand. Wer in Home Assistant an der Grafik schraubt, wird beim nächsten Einspielen überschrieben.</p>
+<p>Seit Anfang Dezember steckt der Zeichencode in einer einzigen Datei, die Home Assistant als Ressource lädt. Die Vorlagen in den Karten rufen nur noch diese Bibliothek auf. Die Version der Datei ist ein Hash über ihren Inhalt. Ohne die neue Version in der Adresse liefert Home Assistant den Browsern bis zu 31 Tage die alte aus.</p>
+<p>Gemessen habe ich auch. In 83 Sekunden baute sich das SVG kein einziges Mal neu auf, eine Zeichnung braucht unter zwei Millisekunden.</p>
+<p><!-- TODO Niklas: Zu technisch für den Blog? Absatz mit Hash und Cache ggf. streichen. --></p>
+<h2>Die Fallen</h2>
+<p>Zwei Fallen gab es.</p>
+<p>button-card setzt den Bereich im Raster jedes Feldes fest auf den Feldnamen. Ein eigenes `grid-area` wirkt nicht. Fehlt ein Bereich mit genau dem Namen, legt der Browser eigene Spalten an. Plötzlich war die Karte zweispaltig und die Chips verschwunden.</p>
+<p>Und: Verschachtelte Karten wertet button-card im Kontext der Elternkarte aus. Der Chip kannte seine Entität nicht, und kein Chip sah aktiv aus.</p>
+<p><!-- TODO Niklas: Das Wiki nennt die Fallen vom 18.10. Wie viel Zeit sie gekostet haben, steht dort nicht. --></p>
+<h2>Auf dem PC zu groß</h2>
+<p>Eine Sache ist mir erst am Monitor aufgefallen. Am PC lief die Grafik über die volle Kartenbreite und wurde zwischen 781 und 879 Pixel hoch, je nach Etage.</p>
+<p>Seit dem 10. Dezember ist sie auf 420 Pixel Höhe begrenzt, zentriert, auf allen Etagen gleich. Am Handy bleibt alles, wie es war.</p>
+<p>Erdgeschoss, Obergeschoss und Dachgeschoss haben eigene Grafiken im selben Stil.</p>
+<p>Und es gab eine Lampe, die kurz aus der Grafik flog und mit neuer Kennung wieder zurückkam. Zwei Commits raus, einer rein.</p>
+<p><!-- TODO Niklas: Letzter Absatz ist eine Randnotiz aus der Git-Historie (Gästezimmer-Lampe). Streichen, wenn sie nichts erzählt. --></p>
+<h2>Noch offen</h2>
+<p>Ein Screenshot-Dienst ist in Home Assistant nicht installiert. Das Bild selbst konnte ich deshalb nicht automatisch prüfen.</p>
+<p><!-- TODO Niklas: Faktencheck. Wiki sagt „Das Bild selbst: nicht geprüft“ (Stand 05.12.). Ob ihr es inzwischen am Wandtablet und Handy gesehen habt (Aufgabe vom 08.12.), ist offen. Satz anpassen. --></p>
+<p>Ein Zuhause-Cockpit in Todoteck gibt es nicht. Die Hausgrafik läuft nur in Home Assistant. Schlösser und Fenster wären dort eine neue Art von Daten in einer App, die von außen erreichbar ist. Deshalb gibt es das nicht.</p>
+<p>Das Haus bleibt also, wo es ist.</p>
+<p><!-- TODO Niklas: Schluss ist ein Vorschlag, kein Wiki-Beleg. Gern überschreiben. --></p>
+      ]]></description>
+    </item>
 
     <item>
       <title>Wölfe live: Handball im Revier, ohne Suchen auf handball.net</title>
