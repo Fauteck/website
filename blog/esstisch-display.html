@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!-- Erzeugt von scripts/build.mjs aus blog/esstisch-display.md — nicht von Hand aendern. -->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Das Display am Esstisch — Blog — Niklas Fauteck</title>
+  <meta name="description" content="Am Esstisch wollten wir Licht, Rollo und Heizung bedienen, ohne das Handy zu suchen. Also habe ich ein 4-Zoll-Touchpanel für rund 25 Euro mit eigener ESPHome-Firmware bespielt. Mit drei Seiten, im Stil von Todoteck und mit Rückfrage bei allem, was ein Tor oder eine Tür bewegt.">
+  <meta name="author" content="Niklas Fauteck">
+  <meta property="og:title" content="Das Display am Esstisch">
+  <meta property="og:description" content="Am Esstisch wollten wir Licht, Rollo und Heizung bedienen, ohne das Handy zu suchen. Also habe ich ein 4-Zoll-Touchpanel für rund 25 Euro mit eigener ESPHome-Firmware bespielt. Mit drei Seiten, im Stil von Todoteck und mit Rückfrage bei allem, was ein Tor oder eine Tür bewegt.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://niklasfauteck.de/blog/esstisch-display.html">
+  <meta property="og:image" content="https://niklasfauteck.de/full/niklas-fauteck-profile.jpg">
+  <meta property="og:image:width" content="702">
+  <meta property="og:image:height" content="468">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://niklasfauteck.de/full/niklas-fauteck-profile.jpg">
+  <meta property="article:published_time" content="2026-12-13">
+  <meta property="article:author" content="https://niklasfauteck.de/">
+  <meta property="article:tag" content="Vibecoding">
+  <meta property="article:tag" content="KI">
+  <meta property="article:tag" content="Smart Home">
+  <meta property="article:tag" content="Home Assistant">
+  <meta property="article:tag" content="Maker">
+  <link rel="canonical" href="https://niklasfauteck.de/blog/esstisch-display.html">
+  <link rel="alternate" type="application/rss+xml" title="Blog — Niklas Fauteck" href="../feed.xml">
+  <link rel="preload" href="../fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../fonts/fonts.css">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%232C3E50'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-weight='700' font-size='18' fill='%2352b788'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/x-icon" href="../full/favicon.ico">
+  <link rel="apple-touch-icon" href="../full/favicon-192.png">
+  <link rel="stylesheet" href="blog.css?v=ab3dcc10">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Das Display am Esstisch","description":"Am Esstisch wollten wir Licht, Rollo und Heizung bedienen, ohne das Handy zu suchen. Also habe ich ein 4-Zoll-Touchpanel für rund 25 Euro mit eigener ESPHome-Firmware bespielt. Mit drei Seiten, im Stil von Todoteck und mit Rückfrage bei allem, was ein Tor oder eine Tür bewegt.","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"de","url":"https://niklasfauteck.de/blog/esstisch-display.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://niklasfauteck.de/blog/esstisch-display.html"},"image":["https://niklasfauteck.de/full/niklas-fauteck-profile.jpg"],"keywords":"Vibecoding, KI, Smart Home, Home Assistant, Maker","author":{"@type":"Person","name":"Niklas Fauteck","url":"https://niklasfauteck.de/"},"publisher":{"@type":"Person","name":"Niklas Fauteck","url":"https://niklasfauteck.de/"},"isPartOf":{"@type":"Blog","@id":"https://niklasfauteck.de/blog/","name":"Blog — Niklas Fauteck"}}</script>
+</head>
+<body>
+  <!-- Skip to content (Accessibility) -->
+  <a href="#inhalt" class="sr-only sr-only-focusable">Zum Inhalt springen</a>
+
+  <div id="shared-nav"></div>
+
+  <div class="container">
+    <main id="inhalt">
+      <div class="post-view active">
+        <a href="./" class="back-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Alle Beiträge
+        </a>
+        <div class="blog-layout">
+          <div class="blog-main">
+            <article class="post-content">
+              <h1>Das Display am Esstisch</h1>
+              <div class="post-content-meta"><time datetime="2026-12-13">13.12.2026</time><span class="post-tag">Vibecoding</span><span class="post-tag">KI</span><span class="post-tag">Smart Home</span><span class="post-tag">Home Assistant</span><span class="post-tag">Maker</span></div>
+<p><!-- TODO Niklas: Titelbild fehlt, deshalb im Frontmatter noch kein thumb/thumbAlt. Nach dem Foto ergänzen: thumb: images/esstisch-display/display-am-tisch.jpg und thumbAlt. --></p>
+<p><!-- TODO Niklas: Entwurf. Nicht veröffentlichen, bevor Fotos, Fakten und Ton geprüft sind. Offene Punkte stehen als Kommentare im Text und im PR. --></p>
+<p>Am Esstisch sitzt man, und das Handy liegt irgendwo anders.</p>
+<p>Licht dimmen, Rollo runter, Heizung ein halbes Grad hoch. Alles geht in Home Assistant. Nur eben mit Handy. Oder per Sprache, wenn sie gerade will.</p>
+<p>Ich wollte etwas Festes. Ein Display, das da steht und kann, was man am Tisch braucht. Nicht mehr.</p>
+<p><!-- TODO Niklas: Anlass in eigenen Worten ergänzen (wer sucht am Tisch das Handy? Wie läuft es bisher?). Das steht so nicht in Repo oder Wiki. --></p>
+<h2>Das Board</h2>
+<p>Ein Guition ESP32-4848S040. Vier Zoll, 480 × 480 Pixel, Touch, ESP32-S3 mit 8 MB PSRAM. Ohne Gehäuse und ohne Relais, nur das Panel.</p>
+<p>Gekostet hat es etwa 25 Euro, bestellt bei AliExpress.</p>
+<p><!-- TODO Niklas: Preis und Händler prüfen (Wiki: "AliExpress ca. 25 €"). Ob der Händler genannt werden soll, entscheidest du. --></p>
+<p>Es gibt fertige Firmware dafür. EspControl zum Beispiel ist in zwanzig Minuten eingerichtet. Das Problem: Es kann nur eine Akzentfarbe.</p>
+<p>Und ich wollte, dass das Display aussieht wie Todoteck. Gleiche Farben, gleiche Schrift (Inter), gleiche Icons, gleicher Kachelaufbau.</p>
+<p>Also: eigene Firmware.</p>
+<h2>ESPHome mit LVGL</h2>
+<p>Gebaut habe ich sie mit Claude Code, in ESPHome mit LVGL. Eine einzige YAML-Datei, gut 1.100 Zeilen. Panel und Touch sind darin als Display und Touchscreen eingerichtet, die Oberfläche als LVGL-Seiten.</p>
+<p>Die Farben kommen aus der dunklen Display-Palette von Todoteck. Einen hellen Modus gibt es nicht. Das Ding steht abends am Tisch, da soll nichts blenden. Zwischen 22 und 6 Uhr läuft es mit 35 Prozent Helligkeit.</p>
+<p>Nach zwei Minuten ohne Berührung geht das Licht aus und die Seite springt zurück auf die erste. Die erste Berührung weckt es nur auf und löst nichts aus. Sonst schaltet man im Vorbeigehen versehentlich das Licht.</p>
+<h2>Drei Seiten</h2>
+<p><strong>Jetzt</strong> ist die Übersicht. Drei Szenen (Normal, Gemütlich, Hell), die Lichter von Küche, Esstisch und Wohnzimmer einzeln, das Rollo im Wohnzimmer, die Heizung im Wohnzimmer mit Minus und Plus in halben Grad. Und eine Kachel, die den Sauger zum Esstisch schickt.</p>
+<p><strong>Tore</strong> ist für Carport, Garage und Kellertür. Haustür und Gartentür zeigt es nur an. Aufschließen lässt sich die Haustür vom Display aus nicht, die Kellertür nur auf, nie die Falle.</p>
+<p><strong>Saugen</strong> ist für den Roborock im Erdgeschoss. Räume antippen, Start, Pause, zurück zur Station.</p>
+<p>Oben in der Kopfzeile stehen Uhrzeit und Außentemperatur. Dazu Hinweise, aber nur, wenn sie stimmen: Wäsche fertig, Tor offen, Fenster offen, Alarm scharf. Sonst steht da das Datum.</p>
+<p><!-- TODO Niklas: Foto/Screenshot nötig: das Display auf dem Tisch mit der Seite "Jetzt" (Hochformat egal, Panel ist quadratisch). Dateiname images/esstisch-display/display-am-tisch.jpg plus WebP-Variante. Bitte ohne erkennbare Privatsphäre im Hintergrund. --></p>
+<p><!-- TODO Niklas: Optional ein Bild der Seiten "Tore" und "Saugen". Dann die Bilder als Galerie (mehrere Bildzeilen ohne Leerzeile). --></p>
+<h2>Was wirklich auf die Kacheln kam</h2>
+<p>Ich habe nicht alles draufgepackt, was Home Assistant kann. Die Auswahl haben wir gemeinsam mit Aylin getroffen.</p>
+<p>Drauf: das, was man am Tisch wirklich macht.</p>
+<p>Bewusst nicht drauf: Kinder-Disco, Weihnachtsmusik, Gartenlichter, der zweite Sauger.</p>
+<p>Alles, was etwas bewegt, fragt vorher nach. Tore, Schloss und Sauger. Ein Fehlgriff mit dem Finger öffnet dann nicht die Garage.</p>
+<p><!-- TODO Niklas: Bitte prüfen, ob Aylin hier so genannt werden soll (Wiki: "Kachelauswahl mit Aylin abgestimmt"). Und ob die Tore/Kellertür-Details öffentlich bleiben sollen. Notfalls auf "Tore und Türen" kürzen. --></p>
+<h2>Die Fallen</h2>
+<p>Ein paar Sachen hätte ich vorher gern gewusst.</p>
+<p>Der Touch stand um 180 Grad verdreht zum Bild. Die Lösung steht in der Config (beide Achsen spiegeln), gefunden habe ich sie am Gerät. Aus der Doku wäre ich nicht draufgekommen.</p>
+<p>Der USB-Anschluss hängt an einem CH340, nicht am USB-Seriell-JTAG. Der Logger muss also auf UART0. Und der CH340 schafft 921.600 Baud nicht, 460.800 geht.</p>
+<p>Beim Mitlesen des Logs über USB setzt sich das Gerät zurück. Das hat bei der Einrichtung in Home Assistant für „keine Verbindung“ gesorgt. Über WLAN mitlesen geht ohne Neustart.</p>
+<p>Die Kacheln zeigten anfangs nur einen Strich statt Zuständen. Binäre Sensoren aus Home Assistant melden ihren Anfangszustand nicht von selbst. Man muss es ihnen sagen.</p>
+<p>Und ESP-IDF baut nicht aus Git Bash. Aus PowerShell geht es.</p>
+<p>Dazu ein Schalter, den man in Home Assistant einmal umlegen muss: Das Gerät darf Aktionen ausführen. Ohne den Haken zeigt das Display brav alles an und tut nichts.</p>
+<p><!-- TODO Niklas: Zu lang/zu technisch? Hier ggf. auf zwei bis drei Fallen kürzen. --></p>
+<h2>Und jetzt?</h2>
+<p>Die Werks-Firmware habe ich vorher gesichert. Zurück geht es also jederzeit. Updates gehen per WLAN, ohne Kabel.</p>
+<p>Zwei Dinge sind noch offen. Der Aufruf für den Carport zählt in Home Assistant vermutlich als Automation und hat dort eine Sperre. Beim ersten echten Öffnen schaue ich, ob das klappt. Und die Garage war am Tag des Flashens nicht erreichbar.</p>
+<p><!-- TODO Niklas: Stand prüfen. Haben Carport und Garage inzwischen geklappt? Dann diesen Absatz umschreiben oder streichen. --></p>
+<p>Der Ständer fehlt auch noch. Kandidaten zum Drucken gibt es genug.</p>
+<p><!-- TODO Niklas: Stimmt das noch (Ständer gedruckt)? Wenn ja: Foto vom Druck und Satz anpassen. --></p>
+<p>Das Display steht trotzdem schon.</p>
+<p><!-- TODO Niklas: Schluss ist ein Vorschlag. Gern überschreiben, kein Wiki-Beleg für den Satz. --></p>
+            </article>
+            <section class="post-related" aria-labelledby="weiterlesen">
+              <h2 id="weiterlesen">Weiterlesen</h2>
+              <ul>
+                <li><a href="launchteck.html"><span class="post-related-meta">04.11.2026 · Vibecoding, KI, Maker</span><span class="post-related-title">Launchteck: ein Startbildschirm zum Weglegen</span></a></li>
+                <li><a href="karl-klammer-am-desktop.html"><span class="post-related-meta">20.10.2026 · Vibecoding, KI, Maker</span><span class="post-related-title">Karl Klammer am Desktop</span></a></li>
+                <li><a href="eigene-sprachsteuerung.html"><span class="post-related-meta">28.08.2026 · Vibecoding, KI, Maker</span><span class="post-related-title">Die eigene Sprachsteuerung</span></a></li>
+              </ul>
+            </section>
+            <nav class="post-nav" aria-label="Weitere Beiträge">
+              <a class="post-nav-prev" href="woelfe-live.html" rel="prev"><span>Älterer Beitrag</span>Wölfe live: Handball im Revier, ohne Suchen auf handball.net</a>
+              <span></span>
+            </nav>
+          </div>
+          <aside class="blog-sidebar">
+            <div class="rss-cta rss-cta-sidebar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg>
+              <div>
+                <strong>Keine neuen Beiträge verpassen</strong>
+                <p>Abonniere den Blog per RSS Feed und erhalte neue Posts direkt in deinem Feedreader.</p>
+              </div>
+              <a href="../feed.xml" class="rss-cta-btn" target="_blank" rel="noopener">RSS Feed abonnieren</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <div id="shared-footer">
+      <!-- Statische Fassung: components.js ersetzt diesen Block per outerHTML.
+           Steht hier, damit die Pflichtangaben nicht am JavaScript haengen. -->
+      <footer class="footer">
+        <a href="../kontakt.html" class="footer-contact">Kontakt</a>
+        <a href="../impressum.html">Impressum</a>
+        &middot;
+        <a href="../datenschutz.html">Datenschutz</a>
+        &middot;
+        <a href="../agb.html">AGB</a>
+        &middot;
+        <a href="../NOTICE" target="_blank" rel="noopener">Open-Source-Lizenzen</a>
+      </footer>
+    </div>
+  </div>
+
+  <div id="shared-overlays"></div>
+  <script src="lightbox.js?v=ffe5b732" defer></script>
+  <script src="../components.js" defer></script>
+  <script src="../shared.js" defer></script>
+</body>
+</html>

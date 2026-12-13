@@ -5,8 +5,69 @@
     <link>https://niklasfauteck.de/</link>
     <description>Projektmanager &amp; Coach für Digitale Transformation und KI-gestütztes Vibecoding. Niklas Fauteck verbindet seit über zehn Jahren Kommunikation, Technologie und digitale Transformation.</description>
     <language>de-de</language>
-    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0100</lastBuildDate>
     <atom:link href="https://niklasfauteck.de/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>Das Display am Esstisch</title>
+      <link>https://niklasfauteck.de/blog/esstisch-display.html</link>
+      <guid isPermaLink="false">https://niklasfauteck.de/blog/#esstisch-display</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0100</pubDate>
+      <category>Vibecoding</category>
+      <category>KI</category>
+      <category>Smart Home</category>
+      <category>Home Assistant</category>
+      <category>Maker</category>
+      <description><![CDATA[
+<p><!-- TODO Niklas: Titelbild fehlt, deshalb im Frontmatter noch kein thumb/thumbAlt. Nach dem Foto ergänzen: thumb: images/esstisch-display/display-am-tisch.jpg und thumbAlt. --></p>
+<p><!-- TODO Niklas: Entwurf. Nicht veröffentlichen, bevor Fotos, Fakten und Ton geprüft sind. Offene Punkte stehen als Kommentare im Text und im PR. --></p>
+<p>Am Esstisch sitzt man, und das Handy liegt irgendwo anders.</p>
+<p>Licht dimmen, Rollo runter, Heizung ein halbes Grad hoch. Alles geht in Home Assistant. Nur eben mit Handy. Oder per Sprache, wenn sie gerade will.</p>
+<p>Ich wollte etwas Festes. Ein Display, das da steht und kann, was man am Tisch braucht. Nicht mehr.</p>
+<p><!-- TODO Niklas: Anlass in eigenen Worten ergänzen (wer sucht am Tisch das Handy? Wie läuft es bisher?). Das steht so nicht in Repo oder Wiki. --></p>
+<h2>Das Board</h2>
+<p>Ein Guition ESP32-4848S040. Vier Zoll, 480 × 480 Pixel, Touch, ESP32-S3 mit 8 MB PSRAM. Ohne Gehäuse und ohne Relais, nur das Panel.</p>
+<p>Gekostet hat es etwa 25 Euro, bestellt bei AliExpress.</p>
+<p><!-- TODO Niklas: Preis und Händler prüfen (Wiki: "AliExpress ca. 25 €"). Ob der Händler genannt werden soll, entscheidest du. --></p>
+<p>Es gibt fertige Firmware dafür. EspControl zum Beispiel ist in zwanzig Minuten eingerichtet. Das Problem: Es kann nur eine Akzentfarbe.</p>
+<p>Und ich wollte, dass das Display aussieht wie Todoteck. Gleiche Farben, gleiche Schrift (Inter), gleiche Icons, gleicher Kachelaufbau.</p>
+<p>Also: eigene Firmware.</p>
+<h2>ESPHome mit LVGL</h2>
+<p>Gebaut habe ich sie mit Claude Code, in ESPHome mit LVGL. Eine einzige YAML-Datei, gut 1.100 Zeilen. Panel und Touch sind darin als Display und Touchscreen eingerichtet, die Oberfläche als LVGL-Seiten.</p>
+<p>Die Farben kommen aus der dunklen Display-Palette von Todoteck. Einen hellen Modus gibt es nicht. Das Ding steht abends am Tisch, da soll nichts blenden. Zwischen 22 und 6 Uhr läuft es mit 35 Prozent Helligkeit.</p>
+<p>Nach zwei Minuten ohne Berührung geht das Licht aus und die Seite springt zurück auf die erste. Die erste Berührung weckt es nur auf und löst nichts aus. Sonst schaltet man im Vorbeigehen versehentlich das Licht.</p>
+<h2>Drei Seiten</h2>
+<p><strong>Jetzt</strong> ist die Übersicht. Drei Szenen (Normal, Gemütlich, Hell), die Lichter von Küche, Esstisch und Wohnzimmer einzeln, das Rollo im Wohnzimmer, die Heizung im Wohnzimmer mit Minus und Plus in halben Grad. Und eine Kachel, die den Sauger zum Esstisch schickt.</p>
+<p><strong>Tore</strong> ist für Carport, Garage und Kellertür. Haustür und Gartentür zeigt es nur an. Aufschließen lässt sich die Haustür vom Display aus nicht, die Kellertür nur auf, nie die Falle.</p>
+<p><strong>Saugen</strong> ist für den Roborock im Erdgeschoss. Räume antippen, Start, Pause, zurück zur Station.</p>
+<p>Oben in der Kopfzeile stehen Uhrzeit und Außentemperatur. Dazu Hinweise, aber nur, wenn sie stimmen: Wäsche fertig, Tor offen, Fenster offen, Alarm scharf. Sonst steht da das Datum.</p>
+<p><!-- TODO Niklas: Foto/Screenshot nötig: das Display auf dem Tisch mit der Seite "Jetzt" (Hochformat egal, Panel ist quadratisch). Dateiname images/esstisch-display/display-am-tisch.jpg plus WebP-Variante. Bitte ohne erkennbare Privatsphäre im Hintergrund. --></p>
+<p><!-- TODO Niklas: Optional ein Bild der Seiten "Tore" und "Saugen". Dann die Bilder als Galerie (mehrere Bildzeilen ohne Leerzeile). --></p>
+<h2>Was wirklich auf die Kacheln kam</h2>
+<p>Ich habe nicht alles draufgepackt, was Home Assistant kann. Die Auswahl haben wir gemeinsam mit Aylin getroffen.</p>
+<p>Drauf: das, was man am Tisch wirklich macht.</p>
+<p>Bewusst nicht drauf: Kinder-Disco, Weihnachtsmusik, Gartenlichter, der zweite Sauger.</p>
+<p>Alles, was etwas bewegt, fragt vorher nach. Tore, Schloss und Sauger. Ein Fehlgriff mit dem Finger öffnet dann nicht die Garage.</p>
+<p><!-- TODO Niklas: Bitte prüfen, ob Aylin hier so genannt werden soll (Wiki: "Kachelauswahl mit Aylin abgestimmt"). Und ob die Tore/Kellertür-Details öffentlich bleiben sollen. Notfalls auf "Tore und Türen" kürzen. --></p>
+<h2>Die Fallen</h2>
+<p>Ein paar Sachen hätte ich vorher gern gewusst.</p>
+<p>Der Touch stand um 180 Grad verdreht zum Bild. Die Lösung steht in der Config (beide Achsen spiegeln), gefunden habe ich sie am Gerät. Aus der Doku wäre ich nicht draufgekommen.</p>
+<p>Der USB-Anschluss hängt an einem CH340, nicht am USB-Seriell-JTAG. Der Logger muss also auf UART0. Und der CH340 schafft 921.600 Baud nicht, 460.800 geht.</p>
+<p>Beim Mitlesen des Logs über USB setzt sich das Gerät zurück. Das hat bei der Einrichtung in Home Assistant für „keine Verbindung“ gesorgt. Über WLAN mitlesen geht ohne Neustart.</p>
+<p>Die Kacheln zeigten anfangs nur einen Strich statt Zuständen. Binäre Sensoren aus Home Assistant melden ihren Anfangszustand nicht von selbst. Man muss es ihnen sagen.</p>
+<p>Und ESP-IDF baut nicht aus Git Bash. Aus PowerShell geht es.</p>
+<p>Dazu ein Schalter, den man in Home Assistant einmal umlegen muss: Das Gerät darf Aktionen ausführen. Ohne den Haken zeigt das Display brav alles an und tut nichts.</p>
+<p><!-- TODO Niklas: Zu lang/zu technisch? Hier ggf. auf zwei bis drei Fallen kürzen. --></p>
+<h2>Und jetzt?</h2>
+<p>Die Werks-Firmware habe ich vorher gesichert. Zurück geht es also jederzeit. Updates gehen per WLAN, ohne Kabel.</p>
+<p>Zwei Dinge sind noch offen. Der Aufruf für den Carport zählt in Home Assistant vermutlich als Automation und hat dort eine Sperre. Beim ersten echten Öffnen schaue ich, ob das klappt. Und die Garage war am Tag des Flashens nicht erreichbar.</p>
+<p><!-- TODO Niklas: Stand prüfen. Haben Carport und Garage inzwischen geklappt? Dann diesen Absatz umschreiben oder streichen. --></p>
+<p>Der Ständer fehlt auch noch. Kandidaten zum Drucken gibt es genug.</p>
+<p><!-- TODO Niklas: Stimmt das noch (Ständer gedruckt)? Wenn ja: Foto vom Druck und Satz anpassen. --></p>
+<p>Das Display steht trotzdem schon.</p>
+<p><!-- TODO Niklas: Schluss ist ein Vorschlag. Gern überschreiben, kein Wiki-Beleg für den Satz. --></p>
+      ]]></description>
+    </item>
 
     <item>
       <title>Wölfe live: Handball im Revier, ohne Suchen auf handball.net</title>
