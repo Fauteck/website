@@ -2,7 +2,7 @@
 title: "Das Display am Esstisch"
 date: 2026-12-13
 tags: [Vibecoding, KI, Smart Home, Home Assistant, Maker]
-excerpt: "Am Esstisch wollten wir Licht, Rollo und Heizung bedienen, ohne das Handy zu suchen. Also habe ich ein 4-Zoll-Touchpanel für rund 25 Euro mit eigener ESPHome-Firmware bespielt. Mit drei Seiten, im Stil von Todoteck und mit Rückfrage bei allem, was ein Tor oder eine Tür bewegt."
+excerpt: "Am Esstisch wollten wir Licht, Rollo und Heizung bedienen, ohne das Handy zu suchen. Also habe ich ein 4-Zoll-Touchpanel für rund 25 Euro mit eigener ESPHome-Firmware bespielt. Mit drei Seiten, im Stil von Todoteck und mit Rückfrage bei allem, was sich bewegt."
 ---
 
 # Das Display am Esstisch
@@ -45,27 +45,26 @@ Nach zwei Minuten ohne Berührung geht das Licht aus und die Seite springt zurü
 
 **Jetzt** ist die Übersicht. Drei Szenen (Normal, Gemütlich, Hell), die Lichter von Küche, Esstisch und Wohnzimmer einzeln, das Rollo im Wohnzimmer, die Heizung im Wohnzimmer mit Minus und Plus in halben Grad. Und eine Kachel, die den Sauger zum Esstisch schickt.
 
-**Tore** ist für Carport, Garage und Kellertür. Haustür und Gartentür zeigt es nur an. Aufschließen lässt sich die Haustür vom Display aus nicht, die Kellertür nur auf, nie die Falle.
+**Tore** ist für Tore und Türen.
 
 **Saugen** ist für den Roborock im Erdgeschoss. Räume antippen, Start, Pause, zurück zur Station.
 
-Oben in der Kopfzeile stehen Uhrzeit und Außentemperatur. Dazu Hinweise, aber nur, wenn sie stimmen: Wäsche fertig, Tor offen, Fenster offen, Alarm scharf. Sonst steht da das Datum.
+Oben in der Kopfzeile stehen Uhrzeit und Außentemperatur. Dazu Hinweise, aber nur, wenn sie stimmen: Wäsche fertig, Fenster offen. Sonst steht da das Datum.
 
 <!-- TODO Niklas: Foto/Screenshot nötig: das Display auf dem Tisch mit der Seite "Jetzt" (Hochformat egal, Panel ist quadratisch). Dateiname images/esstisch-display/display-am-tisch.jpg plus WebP-Variante. Bitte ohne erkennbare Privatsphäre im Hintergrund. -->
 
-<!-- TODO Niklas: Optional ein Bild der Seiten "Tore" und "Saugen". Dann die Bilder als Galerie (mehrere Bildzeilen ohne Leerzeile). -->
+<!-- TODO Niklas: Optional ein Bild der Seite "Saugen" (die Seite "Tore" nicht zeigen). Dann die Bilder als Galerie (mehrere Bildzeilen ohne Leerzeile). -->
 
 ## Was wirklich auf die Kacheln kam
 
-Ich habe nicht alles draufgepackt, was Home Assistant kann. Die Auswahl haben wir gemeinsam mit Aylin getroffen.
+Ich habe nicht alles draufgepackt, was Home Assistant kann. Die Auswahl haben wir zu zweit getroffen.
 
 Drauf: das, was man am Tisch wirklich macht.
 
 Bewusst nicht drauf: Kinder-Disco, Weihnachtsmusik, Gartenlichter, der zweite Sauger.
 
-Alles, was etwas bewegt, fragt vorher nach. Tore, Schloss und Sauger. Ein Fehlgriff mit dem Finger öffnet dann nicht die Garage.
+Alles, was etwas bewegt, fragt vorher nach. Ein Fehlgriff mit dem Finger setzt dann nichts in Gang.
 
-<!-- TODO Niklas: Bitte prüfen, ob Aylin hier so genannt werden soll (Wiki: "Kachelauswahl mit Aylin abgestimmt"). Und ob die Tore/Kellertür-Details öffentlich bleiben sollen. Notfalls auf "Tore und Türen" kürzen. -->
 
 ## Die Fallen
 
@@ -89,9 +88,7 @@ Dazu ein Schalter, den man in Home Assistant einmal umlegen muss: Das Gerät dar
 
 Die Werks-Firmware habe ich vorher gesichert. Zurück geht es also jederzeit. Updates gehen per WLAN, ohne Kabel.
 
-Zwei Dinge sind noch offen. Der Aufruf für den Carport zählt in Home Assistant vermutlich als Automation und hat dort eine Sperre. Beim ersten echten Öffnen schaue ich, ob das klappt. Und die Garage war am Tag des Flashens nicht erreichbar.
-
-<!-- TODO Niklas: Stand prüfen. Haben Carport und Garage inzwischen geklappt? Dann diesen Absatz umschreiben oder streichen. -->
+Ein paar Kacheln muss ich im Alltag noch ausprobieren.
 
 Der Ständer fehlt auch noch. Kandidaten zum Drucken gibt es genug.
 
