@@ -573,7 +573,7 @@ function buildAbout(body) {
         <h1>Niklas Fauteck</h1>
         <div class="about-role">Andere planen die Transformation. Ich starte sie. Mit Strategie, KI und einem Faible fürs Liefern.</div>
         <div class="about-focus"><span class="nowrap">Digitale Transformation</span> · <span class="nowrap">Projekt- &amp; Produktmanagement</span> · <span class="nowrap">KI-Automatisierung</span></div>
-        <p class="about-intro">15 Jahre RTL Deutschland, die letzten drei als Head of Digital Transformation Kommunikation. Product Owner für Media Hub, PICTRON und MDC. Ich hole Anforderungen aus den Fachbereichen, steuere die Entwicklungsteams und bringe KI dahin, wo sie Handarbeit spart. Mein Platz ist die Stelle zwischen Fachbereich und IT.</p>
+        <p class="about-intro">15 Jahre RTL Deutschland, die letzten drei als Head of Digital Transformation Kommunikation. Produktverantwortung für Media Hub, PICTRON und MDC. Ich hole Anforderungen aus den Fachbereichen, steuere die Entwicklungsteams und bringe KI dahin, wo sie Handarbeit spart. Mein Platz ist die Stelle zwischen Fachbereich und IT.</p>
         <hr class="about-hr">
         <h2>Digitale Ideen werden Realität. Mit Strategie, KI und jemandem, der sie baut.</h2>
         <p>Digitale Transformation entscheidet sich für mich nicht in Strategie-Runden, sondern an dem Tag, an dem jemand den ersten Prototyp ins Laufen bringt.</p>
@@ -606,7 +606,7 @@ const CAREER_DATA = [
     period: '08/2023 – 07/2026',
     responsibilities: [
       'Verantwortlich für die digitalen Systeme und Prozesse der Unternehmenskommunikation, von der technischen Roadmap bis zum Rollout. Die Projekte liefen bereichsübergreifend, zwischen Kommunikation, RTL Tech und Management.',
-      'Product Owner für Media Hub, PICTRON und MDC: Roadmap, Anforderungen, Priorisierung, Go-Live. Fachliche Steuerung der Product Owner bei RTL Tech und des Developer-Teams',
+      'Produktverantwortung für Media Hub, PICTRON und MDC: Roadmap, Anforderungen, Priorisierung, Go-Live. Fachliche Steuerung der Product Owner bei RTL Tech und des Developer-Teams',
       'Konzeption und Umsetzung digitaler Plattformen und Workflows, von der Idee bis zum Betrieb',
       'Einführung und Weiterentwicklung automatisierter sowie KI-gestützter Prozesse',
       'Budget im sechsstelligen Bereich mitgeplant, Stakeholder- und Schnittstellenmanagement in interdisziplinären Projektteams',
@@ -687,11 +687,11 @@ const CAREER_DATA = [
   {
     id: 'hbrs',
     icon: '🎓',
-    name: '2009 – 2013',
+    name: '10/2009 – 07/2013',
     sub: 'H-BRS',
     title: 'B.Sc. Technikjournalismus / PR',
     company: 'Hochschule Bonn-Rhein-Sieg',
-    period: '2009 – 2013',
+    period: '10/2009 – 07/2013',
     responsibilities: [
       'Technikjournalismus / PR an der Hochschule Bonn-Rhein-Sieg, Schwerpunkt Technik-, Wissenschafts- und Unternehmenskommunikation.',
       'Schwerpunkt: Vermittlung komplexer technischer und wissenschaftlicher Inhalte für unterschiedliche Zielgruppen',
@@ -947,7 +947,7 @@ const TERM_COMMANDS = {
   whoami: () => [
     { t: 'out', v: 'niklas-fauteck' },
     { t: 'empty' },
-    { t: 'out', v: 'Projektmanager Digitalisierung · Digitale Transformation, Produktmanagement, KI-Automatisierung.' },
+    { t: 'out', v: 'Senior Projektmanager Digitalisierung · Digitale Transformation, Produktmanagement, KI-Automatisierung.' },
     { t: 'out', v: 'Verbindet Kommunikation, Technologie und digitale Transformation.' },
     { t: 'empty' },
     { t: 'dim', v: 'Systemdenker. Pragmatiker. Neugierig.' },
